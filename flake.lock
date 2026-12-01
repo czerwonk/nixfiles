@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792649100,
-        "narHash": "sha256-RS93vI9zUz1cnJdZbtHHicSsmyPWkjcbK+jsvXYFDmk=",
+        "lastModified": 1796114553,
+        "narHash": "sha256-pfukrxxQjmW7XuNdQxSg8oZ2Ny6Z3qJpmsctbRQsOmg=",
         "owner": "czerwonk",
         "repo": "ansible-role",
-        "rev": "c5552a4502b9e72b1348027edefb2a953fb6740a",
+        "rev": "cab2817b6656b8673427c2e1b2801451b4424d81",
         "type": "github"
       },
       "original": {
@@ -131,11 +131,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795531783,
-        "narHash": "sha256-uo75WtFYL/ylxLtylRn5/CLPhlTf9MpNz6zwjFSihOA=",
+        "lastModified": 1796114562,
+        "narHash": "sha256-JI5uKXtFkckJYT5J/wNDMjG43FcyIxGZUH6ht71OfGc=",
         "owner": "czerwonk",
         "repo": "net-reduce",
-        "rev": "af79f25fbe52ee1e45d1adff41290f4ba07750f7",
+        "rev": "ab86ba04da76ffc35ae68ac4aa5b48703727b8c6",
         "type": "github"
       },
       "original": {
@@ -197,11 +197,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796109930,
-        "narHash": "sha256-GNIrQu0l9Y75mg99RDpG3IBjnc94xh8cIN5TZvcJwB8=",
+        "lastModified": 1796124110,
+        "narHash": "sha256-1ElnVUeSN5GhXm+fs/bnWukSuJTbrBFSgvhHLrAMfDc=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "5e3f2dc9530617ffe09452867a04696b721d1581",
+        "rev": "a915f64e88d11f7a62b6b5ddf9989a769a165ae2",
         "type": "github"
       },
       "original": {
@@ -242,11 +242,11 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1795771529,
-        "narHash": "sha256-U/nfeJE17wTa+u/Q02cC+ED8iGEUotDvOn7Pwvf6I64=",
+        "lastModified": 1796124787,
+        "narHash": "sha256-dVnzKkmkWvnNePPeg1rexqPJ+4FTtqNY3yHgWX18Krk=",
         "ref": "refs/heads/main",
-        "rev": "5f0e278fcc52da78db0b2d3037f255b9e3999310",
-        "revCount": 482,
+        "rev": "aee0936909e81a398bbc3149fa01a30de5c9da87",
+        "revCount": 483,
         "type": "git",
         "url": "ssh://git@code.routing.rocks/daniel/nixfiles.private"
       },
