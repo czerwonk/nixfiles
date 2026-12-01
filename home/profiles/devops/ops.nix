@@ -2,15 +2,13 @@
 
 {
   imports = [
+    ./ansible.nix
     ./kubernetes.nix
   ];
 
   home = {
     packages = with pkgs; [
       age
-      ansible
-      ansible-lint
-      ansible-role
       crane
       gitleaks
       google-cloud-sdk
