@@ -63,9 +63,10 @@ For every change, including one-off changes - with OpenSpec per `tasks.md` item:
 - **Never read production credentials unless I explicitly ask for it in the current request** - not to debug, not to "check the config", not via a detour (`cat`, `grep`, `env`, `printenv`, a script, a subagent). This covers:
   - Env files: `.env`, `.env.local`, `.env.prod`, `.env.production`, `.env.staging` and similar (templates like `.env.example`, `.env.sample`, `.env.dist` are fine)
   - Config files containing credentials: `config.yml`/`config.yaml`/`config.json` of deployed environments, `secrets.*`, `credentials.*`, `appsettings.Production.json`, `application-prod.*`, `app/etc/env.php`, `wp-config.php`, `config/master.key`, `*.tfvars`, `*.tfstate`, Helm values of production releases
-  - Keys and certificates: `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `id_rsa*`, `id_ed25519*`, `*.kdbx`, age/sops keys, ansible vault password files
+  - Keys and certificates: `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `id_rsa*`, `id_ed25519*`, `*.kdbx`, age keys, ansible vault password files
   - Credential stores in `$HOME`: `~/.ssh`, `~/.gnupg`, `~/.aws`, `~/.kube`, `~/.docker/config.json`, `~/.netrc`, `~/.git-credentials`, `~/.pgpass`, `~/.my.cnf`, `~/.npmrc`, `~/.cargo/credentials.toml`, `~/.config/gh`, `~/.config/gcloud`
-  - Secret-revealing commands: `kubectl get secret -o yaml/json`, `sops -d`, `ansible-vault view/decrypt`, `vault read`, `terraform output` of sensitive values, dumping the environment
+  - Secret-revealing commands: `kubectl get secret -o yaml/json`, `ansible-vault view/decrypt`, `vault read`, `terraform output` of sensitive values, dumping the environment
+- Secrets are managed with sops: **never run `sops`** in any form (no subcommand, not via `nix shell`/`nix run`, a script or a subagent). The sops keys aren't mounted in the sandbox, so don't look for them. If a new or changed secret is needed, ask me to create it - name the file, key and what the value is for, and give me the exact command to run (e.g. `sops set secrets.yaml '["db"]["password"]' '"<value>"'`) with a placeholder instead of the value. Prepare the non-secret parts yourself (key names, `.sops.yaml` creation rules, code that reads the secret)
 - If a task seems to need such a file, say so and ask - work from templates, schemas or the code that reads the config instead
 - If you come across credentials anyway, don't repeat, log or store them (including memory) and tell me
 - Never build SQL queries or shell commands from input - use query parameters and argument arrays

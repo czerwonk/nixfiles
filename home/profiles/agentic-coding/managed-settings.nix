@@ -78,14 +78,10 @@ let
     "~/.cargo/credentials.toml"
     "~/.config/gh/**"
     "~/.config/gcloud/**"
-    "~/.config/sops/**"
   ];
   secretCommands = [
     "kubectl get secret:*"
     "kubectl get secrets:*"
-    "sops -d:*"
-    "sops --decrypt:*"
-    "sops decrypt:*"
     "ansible-vault view:*"
     "ansible-vault decrypt:*"
     "vault read:*"
@@ -110,6 +106,7 @@ in
     # - docker isn't installed (podman only)
     # - remote access is only done by me (git push runs ssh itself and isn't affected)
     # - curl on unix sockets could only reach the podman API and bypass the podman review
+    # - sops is only run by me (its keys aren't mounted in the sandbox anyway)
     deny = [
       "Bash(docker:*)"
       "Bash(docker-compose:*)"
@@ -120,6 +117,10 @@ in
       "Bash(sshfs:*)"
       "Bash(mosh:*)"
       "Bash(curl --unix-socket:*)"
+      "Bash(sops:*)"
+      "Bash(nix shell nixpkgs#sops:*)"
+      "Bash(nix run nixpkgs#sops:*)"
+      "Bash(nix-shell -p sops:*)"
     ];
   };
   hooks.PostToolUse = [
