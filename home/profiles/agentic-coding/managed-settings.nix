@@ -106,7 +106,7 @@ in
     # - docker isn't installed (podman only)
     # - remote access is only done by me (git push runs ssh itself and isn't affected)
     # - curl on unix sockets could only reach the podman API and bypass the podman review
-    # - sops is only run by me (its keys aren't mounted in the sandbox anyway)
+    # - sops is only run by me; its keys are denied too, in case a sandbox ever mounts them
     deny = [
       "Bash(docker:*)"
       "Bash(docker-compose:*)"
@@ -121,6 +121,7 @@ in
       "Bash(nix shell nixpkgs#sops:*)"
       "Bash(nix run nixpkgs#sops:*)"
       "Bash(nix-shell -p sops:*)"
+      "Read(~/.config/sops/**)"
     ];
   };
   hooks.PostToolUse = [
