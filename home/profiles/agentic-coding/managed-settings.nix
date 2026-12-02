@@ -93,6 +93,15 @@ let
   ];
 in
 {
+  # Metrics and events go to the Alloy OTLP receiver on the monitoring host (gRPC only, behind
+  # Caddy's `private` snippet). Prompt contents and tool details stay off (OTEL_LOG_* unset).
+  env = {
+    CLAUDE_CODE_ENABLE_TELEMETRY = "1";
+    OTEL_METRICS_EXPORTER = "otlp";
+    OTEL_LOGS_EXPORTER = "otlp";
+    OTEL_EXPORTER_OTLP_PROTOCOL = "grpc";
+    OTEL_EXPORTER_OTLP_ENDPOINT = "https://otel.routing.rocks:443";
+  };
   permissions = {
     # Bypass mode would skip the podman review below.
     disableBypassPermissionsMode = "disable";
