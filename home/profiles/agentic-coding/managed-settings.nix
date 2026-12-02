@@ -87,6 +87,7 @@ let
     "vault read:*"
     "vault kv get:*"
     "terraform output:*"
+    "tofu output:*"
     "printenv:*"
     "env"
   ];
