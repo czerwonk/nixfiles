@@ -10,14 +10,17 @@ let
 
   # a session name binds the root key directly; an attribute set opens a key
   # table named after the root key (C-M-w -> sesh-C-M-w), so keys can be reused
-  # behind different root keys
+  # behind different root keys; the table shows its keys in the status line, as
+  # nothing else indicates that tmux waits for the next key
   rootBindings =
     rootKey: target:
     if isString target then
       "bind-key -n ${rootKey} ${connect target}"
     else
       concatStringsSep "\n" (
-        [ "bind-key -n ${rootKey} switch-client -T sesh-${rootKey}" ]
+        [
+          ''bind-key -n ${rootKey} switch-client -T sesh-${rootKey} \; display-message "sesh: ${concatStringsSep " " (attrNames target)}"''
+        ]
         ++ mapAttrsToList (key: name: ''bind-key -T sesh-${rootKey} "${key}" ${connect name}'') target
       );
 in
