@@ -92,6 +92,11 @@ in
         bind-key -n M-n switch-client -n
         bind-key -n M-p switch-client -p
 
+        # toggle between the two most recent sessions; sesh last instead of
+        # switch-client -l because the latter breaks once that session is killed
+        bind-key -n M-o run-shell "sesh last"
+        bind-key L run-shell "sesh last"
+
         ${optionalString tv.enable ''
           bind-key "${config.programs.sesh.tmuxKey}" display-popup -E -w 80% -h 70% -d '#{pane_current_path}' -T 'Sesh' tv sesh
         ''}
