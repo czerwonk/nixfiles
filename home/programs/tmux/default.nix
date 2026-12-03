@@ -76,16 +76,16 @@ in
         set -g visual-activity off
         set -g visual-silence off
 
-        # m: mute/unmute bells for this window
+        # m: toggle activity tracking for this window (builds, tails)
         bind m {
-          set -w monitor-bell
-          display 'bell #{?#{monitor-bell},on,muted}'
-        }
-
-        # M: toggle activity tracking for this window (builds, tails)
-        bind M {
           set -w monitor-activity
           display 'activity #{?#{monitor-activity},on,off}'
+        }
+
+        # M: mute/unmute bells for this window
+        bind M {
+          set -w monitor-bell
+          display 'bell #{?#{monitor-bell},on,muted}'
         }
 
         # cycle through running sessions without prefix
