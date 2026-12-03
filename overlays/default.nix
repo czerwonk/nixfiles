@@ -36,7 +36,6 @@ in
       vimPlugins = pkgs-unstable.vimPlugins;
       zed-editor = pkgs-unstable.zed-editor;
     })
-    (import ./bird-exporter.nix)
     (import ./gnome-extensions.nix)
     (import ./gnome-keyring.nix)
   ];
