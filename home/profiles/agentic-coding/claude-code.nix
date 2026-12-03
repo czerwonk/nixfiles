@@ -22,6 +22,8 @@ let
     ".config/nix"
     ".config/containers"
     ".config/go"
+    # worktree-path points into the repo (.worktrees/); without it wt falls back to a read-only sibling dir
+    ".config/worktrunk"
     ".rustup"
     # openspec profile/delivery, so `openspec init/update` inside the sandbox matches the one outside
     ".config/openspec"

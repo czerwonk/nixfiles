@@ -45,6 +45,7 @@ For every change, including one-off changes - with OpenSpec per `tasks.md` item:
 - **Never run `git push`** - pushing is always done by me
 - Defined tasks - an OpenSpec change (`/opsx:apply`) or work I explicitly ask to be done on a branch:
   - Work on a branch per change (`wt switch -c <change-name>`), never commit directly to the default branch
+  - Worktrees live inside the repository under `.worktrees/<branch>` (configured in worktrunk, ignored globally) - the only writable place for them. Always create them with `wt switch -c`, never with `git worktree add`, Claude Code's worktree tool or a path outside the repo (e.g. `../<repo>.<branch>`). If `wt` proposes a path outside `.worktrees/`, stop and tell me instead of working around it
   - Commit per task (with OpenSpec: each `tasks.md` item) on that branch as checkpoints; OpenSpec artifacts get their own checkpoint commits (`docs: propose <change>`, `docs: update <change> design`)
   - When the change is complete (wrap-up green), show the branch commits and the proposed squash commit message, wait for my OK, then run `wt merge`
   - The squash commit contains everything - code, tests, ticked `tasks.md` and OpenSpec artifacts - so reverting it undoes the whole change

@@ -51,6 +51,8 @@ let
     whitelist ~/.config/nix
     whitelist ~/.config/containers
     whitelist ~/.config/go
+    # worktree-path points into the repo (.worktrees/); without it wt falls back to a read-only sibling dir
+    whitelist ~/.config/worktrunk
     whitelist ~/.config/atuin
     whitelist ~/.config/oh-my-posh
 
