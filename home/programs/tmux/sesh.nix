@@ -9,7 +9,7 @@ let
   connect = name: ''run-shell "sesh connect ${name}"'';
 
   # a session name binds the root key directly; an attribute set opens a key
-  # table named after the root key (M-m -> sesh-M-m), so keys can be reused
+  # table named after the root key (C-M-w -> sesh-C-M-w), so keys can be reused
   # behind different root keys
   rootBindings =
     rootKey: target:
@@ -26,11 +26,11 @@ in
     type = types.attrsOf (types.either types.str (types.attrsOf types.str));
     default = { };
     example = {
-      "M-h" = "home";
-      "M-m".w = "work";
+      "C-M-h" = "home";
+      "C-M-w".w = "work";
     };
     description = ''
-      tmux root key (e.g. "M-h") to either a sesh session name, which the key
+      tmux root key (e.g. "C-M-h") to either a sesh session name, which the key
       connects to directly, or an attribute set of key to session name, which
       the key opens as a key table. Other modules (e.g. the private repo) add
       their own keys; a key bound twice fails the evaluation.
@@ -59,11 +59,14 @@ in
           }
         ];
       };
-      sessionKeys."M-h" = "home";
+      sessionKeys."C-M-h" = "home";
     };
 
-    # sesh connect attaches to a running session or creates it from the config
-    programs.tmux.extraConfig = concatStringsSep "\n" (mapAttrsToList rootBindings cfg.sessionKeys);
+    # sesh connect attaches to a running session or creates it from the config;
+    # mkAfter keeps the bindings last so later config can't override them
+    programs.tmux.extraConfig = mkAfter (
+      concatStringsSep "\n" (mapAttrsToList rootBindings cfg.sessionKeys)
+    );
 
     home.shellAliases = mkIf tv.enable {
       s = "tv sesh";
