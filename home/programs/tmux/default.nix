@@ -89,12 +89,12 @@ in
         }
 
         # cycle through running sessions without prefix
-        bind-key -n M-n switch-client -n
-        bind-key -n M-p switch-client -p
+        bind-key -n C-M-n switch-client -n
+        bind-key -n C-M-p switch-client -p
 
         # toggle between the two most recent sessions; sesh last instead of
         # switch-client -l because the latter breaks once that session is killed
-        bind-key -n M-o run-shell "sesh last"
+        bind-key -n C-M-l run-shell "sesh last"
         bind-key L run-shell "sesh last"
 
         ${optionalString tv.enable ''

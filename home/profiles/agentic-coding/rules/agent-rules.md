@@ -78,6 +78,11 @@ For every change, including one-off changes - with OpenSpec per `tasks.md` item:
 - In the repository `.git/config` and `.git/hooks` are read-only: commits work, but no `git config`, `git remote add/set-url` or hooks - tell me if one is needed
 - **Don't try to write outside the sandbox context** - not to check whether it works, not via another path, tool or `sudo`. It fails every time and only costs time and tokens. If a task needs it, say so and stop
 - No remote access: `ssh`, `scp`, `sftp`, `rsync` are denied - if a task needs a remote host, tell me the command and I'll run it myself
+- Shell: your shell tool runs **zsh** (as do my workstations and servers), not bash - write commands that work in zsh, preferably portable ones:
+  - Quote globs and `#` in arguments (`--include='*.nix'`, `-name '*.go'`, `'nixpkgs#foo'`) - zsh aborts with `no matches found` instead of passing them through
+  - Unquoted `$var` is not word-split: use arrays (`for x in "${list[@]}"`) or `${=var}` instead of relying on splitting; arrays are 1-indexed; no bash-only syntax like `${!var}` or `read -a`; use `printf` instead of `echo` for escapes
+  - Interactive aliases apply (`grep` is ugrep) - use `command grep` when GNU behaviour matters
+  - This applies to tool calls and to commands you give me to run; script files with a bash shebang run in bash and may use bash syntax
 - Missing tools: use `nix shell nixpkgs#<package> -c <command>` (or `nix run`); never install globally (`nix profile install`, `cargo install`, `go install`, `npm -g`, `pip install --user`, `curl | sh`)
 - Containers: **there is no Docker, only Podman** - `podman` talks to the host's rootless podman service (remote mode, `CONTAINER_HOST`), so images, containers and volumes live on the host; use `podman` (`podman build`, `podman run`, `podman compose`), `docker` is just an alias on the workstation; Dockerfiles work as they are
 - Every podman call is reviewed by me before it runs, so:
