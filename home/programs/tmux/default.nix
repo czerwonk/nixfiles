@@ -76,8 +76,12 @@ in
         set -g visual-activity off
         set -g visual-silence off
 
-        # m: toggle activity tracking for this window (builds, tails)
+        # m / Alt+m: toggle activity tracking for this window (builds, tails)
         bind m {
+          set -w monitor-activity
+          display 'activity #{?#{monitor-activity},on,off}'
+        }
+        bind -n M-m {
           set -w monitor-activity
           display 'activity #{?#{monitor-activity},on,off}'
         }

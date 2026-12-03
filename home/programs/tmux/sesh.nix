@@ -9,7 +9,7 @@ let
   connect = name: ''run-shell "sesh connect ${name}"'';
 
   # a session name binds the root key directly; an attribute set opens a key
-  # table named after the root key (M-m -> sesh-M-m), so keys can be reused
+  # table named after the root key (M-2 -> sesh-M-2), so keys can be reused
   # behind different root keys; the table shows its keys in the status line, as
   # nothing else indicates that tmux waits for the next key
   rootBindings =
@@ -29,11 +29,11 @@ in
     type = types.attrsOf (types.either types.str (types.attrsOf types.str));
     default = { };
     example = {
-      "C-M-h" = "home";
-      "M-m".w = "work";
+      "M-1" = "home";
+      "M-2".w = "work";
     };
     description = ''
-      tmux root key (e.g. "C-M-h") to either a sesh session name, which the key
+      tmux root key (e.g. "M-1") to either a sesh session name, which the key
       connects to directly, or an attribute set of key to session name, which
       the key opens as a key table. Other modules (e.g. the private repo) add
       their own keys; a key bound twice fails the evaluation.
@@ -62,7 +62,7 @@ in
           }
         ];
       };
-      sessionKeys."C-M-h" = "home";
+      sessionKeys."M-1" = "home";
     };
 
     # sesh connect attaches to a running session or creates it from the config;
