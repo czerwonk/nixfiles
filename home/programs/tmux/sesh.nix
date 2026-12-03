@@ -25,10 +25,6 @@ in
           path = "~/.nixfiles";
           startup_command = "nvim-tmux .";
         }
-        {
-          name = "work";
-          path = "~";
-        }
       ];
     };
   };
