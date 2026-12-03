@@ -88,6 +88,10 @@ in
           display 'activity #{?#{monitor-activity},on,off}'
         }
 
+        # cycle through running sessions without prefix
+        bind-key -n M-n switch-client -n
+        bind-key -n M-p switch-client -p
+
         ${optionalString tv.enable ''
           bind-key "${config.programs.sesh.tmuxKey}" display-popup -E -w 80% -h 70% -d '#{pane_current_path}' -T 'Sesh' tv sesh
         ''}
