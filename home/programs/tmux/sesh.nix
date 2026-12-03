@@ -9,7 +9,7 @@ let
   connect = name: ''run-shell "sesh connect ${name}"'';
 
   # a session name binds the root key directly; an attribute set opens a key
-  # table named after the root key (C-M-w -> sesh-C-M-w), so keys can be reused
+  # table named after the root key (M-m -> sesh-M-m), so keys can be reused
   # behind different root keys; the table shows its keys in the status line, as
   # nothing else indicates that tmux waits for the next key
   rootBindings =
@@ -30,7 +30,7 @@ in
     default = { };
     example = {
       "C-M-h" = "home";
-      "C-M-w".w = "work";
+      "M-m".w = "work";
     };
     description = ''
       tmux root key (e.g. "C-M-h") to either a sesh session name, which the key
