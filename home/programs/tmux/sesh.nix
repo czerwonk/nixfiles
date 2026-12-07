@@ -8,21 +8,17 @@ let
 
   connect = name: ''run-shell "sesh connect ${name}"'';
 
-  # a session name binds the root key directly; an attribute set opens a key
-  # table named after the root key (M-2 -> sesh-M-2), so keys can be reused
-  # behind different root keys; the table shows its keys in the status line, as
-  # nothing else indicates that tmux waits for the next key
+  # a session name binds the root key directly; an attribute set opens a menu
+  # with one item per key, so keys can be reused behind different root keys;
+  # tmux closes the menu on Esc (also q, C-c, C-g) and ignores unknown keys
+  menuItem = key: name: ''"${name}" "${key}" "run-shell 'sesh connect ${name}'"'';
   rootBindings =
     rootKey: target:
     if isString target then
       "bind-key -n ${rootKey} ${connect target}"
     else
-      concatStringsSep "\n" (
-        [
-          ''bind-key -n ${rootKey} switch-client -T sesh-${rootKey} \; display-message "sesh: ${concatStringsSep " " (attrNames target)}"''
-        ]
-        ++ mapAttrsToList (key: name: ''bind-key -T sesh-${rootKey} "${key}" ${connect name}'') target
-      );
+      "bind-key -n ${rootKey} display-menu -T sesh -x C -y C "
+      + concatStringsSep " " (mapAttrsToList menuItem target);
 in
 {
   options.programs.sesh.sessionKeys = mkOption {
