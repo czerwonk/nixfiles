@@ -63,8 +63,6 @@ in
         set-option -g pane-border-style 'fg=colour242,bg=colour234'
         set-option -g pane-active-border-style 'fg=colour242,bg=colour234'
 
-        # tmux 3.8 changed these defaults (underlined current window, themed
-        # popup background); restore the pre-3.8 look
         set-option -g window-status-current-style default
         set-option -g popup-style default
         set-option -g popup-border-style default
@@ -100,10 +98,11 @@ in
         # switch-client -l because the latter breaks once that session is killed
         bind-key -n C-M-l run-shell "sesh last"
         bind-key L run-shell "sesh last"
-
         ${optionalString tv.enable ''
           bind-key "${config.programs.sesh.tmuxKey}" display-popup -E -w 80% -h 70% -d '#{pane_current_path}' -T 'Sesh' tv sesh
         ''}
+
+        bind-key t display-popup -E -w 80% -h 80% -d '#{pane_current_path}' zsh
 
         ${optionalString (cfg.theme.enable) ''
           set -g @tmux_power_time_format '%H:%M'
