@@ -37,7 +37,7 @@
     };
 
     hakanai = {
-      url = "github:czerwonk/hakanai?ref=v3.1.2";
+      url = "github:czerwonk/hakanai?ref=v3.1.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

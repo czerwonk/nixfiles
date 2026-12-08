@@ -27,16 +27,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795693043,
-        "narHash": "sha256-Yl41cEU/AoR+buYzSM6FpzINsyCsbj1PmHvLyf6POs4=",
+        "lastModified": 1796653918,
+        "narHash": "sha256-Q4IihpW58+qPP8z5ZQKO7aLzOY+31uB8vW+pUwzKOnY=",
         "owner": "czerwonk",
         "repo": "hakanai",
-        "rev": "d56a4b0b06a09861bf8f45918d6aaab916392d8d",
+        "rev": "12c1747764dddd609cac18dafb4d90538b3e6c0e",
         "type": "github"
       },
       "original": {
         "owner": "czerwonk",
-        "ref": "v3.1.2",
+        "ref": "v3.1.3",
         "repo": "hakanai",
         "type": "github"
       }
@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -197,11 +197,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796646475,
-        "narHash": "sha256-3d1cdQUUxcAUfGn8oaN64XLQzDOYx2VTOotkXr+gRkY=",
+        "lastModified": 1796740304,
+        "narHash": "sha256-DT9VLcD4oVpzQjw9ZZxi1k1qFKgusySi1iJRaJjv/1Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "034e61b9fca0f4cdc5c9afa5900ac9f15ba2e1ac",
+        "rev": "1a550e17d9e35bd90d87bba479d0443acefc4780",
         "type": "github"
       },
       "original": {
@@ -226,11 +226,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796288735,
-        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "lastModified": 1796465000,
+        "narHash": "sha256-XLk/3XG8HewsCup96zvoSelliDgIY5J/uQJTBHFRLLk=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "rev": "c8885d2a398f53541d10ffc942829889bb43c941",
         "type": "github"
       },
       "original": {

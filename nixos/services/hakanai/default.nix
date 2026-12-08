@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.hakanai;
-  version = "v3.1.2";
+  version = "v3.1.3";
 
 in
 {
