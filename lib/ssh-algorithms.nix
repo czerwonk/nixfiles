@@ -1,6 +1,6 @@
 # SSH algorithm allowlists shared by sshd, the system-wide and the user SSH client.
 # NIST curves (ECDSA/ECDH, incl. sk-ecdsa) are excluded on purpose: prefer hybrid PQC key exchange,
-# Curve25519 and RSA as non-ECC fallback.
+# Curve25519 and fixed 4096-bit DH / RSA-SHA2-512 as non-ECC fallbacks.
 {
   kexAlgorithms = [
     "mlkem768x25519-sha256"
@@ -8,7 +8,7 @@
     "sntrup761x25519-sha512@openssh.com"
     "curve25519-sha256"
     "curve25519-sha256@libssh.org"
-    "diffie-hellman-group-exchange-sha256"
+    "diffie-hellman-group16-sha512"
   ];
 
   keyAlgorithms = [
