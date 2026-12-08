@@ -11,6 +11,7 @@
     ./audit.nix
     ./firewall.nix
     ./services.nix
+    ./ssh.nix
     ./sysctl.nix
   ];
 

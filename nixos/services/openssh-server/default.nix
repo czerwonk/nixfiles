@@ -9,6 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.openssh-server;
+  algorithms = import ../../../lib/ssh-algorithms.nix;
 
 in
 {
@@ -37,6 +38,18 @@ in
       ports = [ 2222 ];
       openFirewall = false;
       authorizedKeysInHomedir = false;
+      # no ECDSA (NIST P-256) host key
+      hostKeys = [
+        {
+          type = "ed25519";
+          path = "/etc/ssh/ssh_host_ed25519_key";
+        }
+        {
+          type = "rsa";
+          bits = 4096;
+          path = "/etc/ssh/ssh_host_rsa_key";
+        }
+      ];
       settings = {
         Port = 2222;
         TCPKeepAlive = false;
@@ -67,6 +80,11 @@ in
         AllowTcpForwarding = false;
         PrintMotd = false;
         UseDns = false;
+
+        # Crypto
+        KexAlgorithms = algorithms.kexAlgorithms;
+        HostKeyAlgorithms = concatStringsSep "," algorithms.keyAlgorithms;
+        PubkeyAcceptedAlgorithms = concatStringsSep "," algorithms.keyAlgorithms;
       };
       extraConfig = lib.mkAfter ''
         Match User ${username}

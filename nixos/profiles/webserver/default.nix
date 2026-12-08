@@ -9,6 +9,10 @@
   services.caddy = {
     enable = true;
     adapter = "caddyfile";
+    # Caddy defaults to P-256 keys for ACME certificates
+    globalConfig = ''
+      key_type p384
+    '';
     extraConfig = lib.mkBefore ''
       (common) {
         header /* {
