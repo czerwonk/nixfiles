@@ -102,7 +102,12 @@ in
           bind-key "${config.programs.sesh.tmuxKey}" display-popup -E -w 80% -h 70% -d '#{pane_current_path}' -T 'Sesh' tv sesh
         ''}
 
-        bind-key t display-popup -E -w 80% -h 80% -d '#{pane_current_path}' zsh
+        bind-key Space if-shell -F '#{==:#{session_name},scratch}' {
+          detach-client
+        } {
+          display-popup -d '#{pane_current_path}' -w 90% -h 90% -E "tmux new-session -A -s scratch"
+        }
+        bind-key t display-popup -E -w 90% -h 90% -d '#{pane_current_path}'
 
         ${optionalString (cfg.theme.enable) ''
           set -g @tmux_power_time_format '%H:%M'
