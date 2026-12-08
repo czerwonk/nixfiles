@@ -85,6 +85,11 @@ in
         set-option -g popup-style default
         set-option -g popup-border-style default
 
+        set-option -g menu-style default
+        set-option -g menu-border-lines rounded
+        set-option -g menu-border-style 'fg=${themeColour}'
+        set-option -g menu-selected-style 'fg=colour234,bg=${themeColour}'
+
         set -g bell-action other
         set -g monitor-bell on
         set -g visual-bell both

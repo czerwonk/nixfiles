@@ -17,7 +17,7 @@ let
     if isString target then
       "bind-key -n ${rootKey} ${connect target}"
     else
-      "bind-key -n ${rootKey} display-menu -T sesh -x C -y C "
+      "bind-key -n ${rootKey} display-menu -T '#[align=centre] sesh ' -x C -y C "
       + concatStringsSep " " (mapAttrsToList menuItem target);
 in
 {
