@@ -14,7 +14,7 @@
       glow
       hexyl
       jq
-      openssl
+      openssl_4_1
       p7zip
       perlPackages.JSONPP
       rclone
