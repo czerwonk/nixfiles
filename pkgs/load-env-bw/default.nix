@@ -1,11 +1,10 @@
 { pkgs, lib, ... }:
 
-pkgs.writeShellScriptBin "load-env-bw" ''
-  filter='.notes'
-
-  if [ ! -z "$2" ]; then
-    filter="$2"
-  fi
-
-  ${lib.getExe pkgs.bitwarden-cli} get item "$1" | jq -r "$filter"
-''
+import ../load-env { inherit pkgs lib; } {
+  name = "load-env-bw";
+  script = ./load-env-bw.sh;
+  runtimeInputs = with pkgs; [
+    bitwarden-cli
+    jq
+  ];
+}

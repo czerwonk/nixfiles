@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   imports = [
@@ -16,7 +16,6 @@
       hyperfine
       inspec
       lynis
-      load-env-sops
       mysql-shell
       net-reduce
       opentofu
@@ -26,6 +25,10 @@
       terrascan
       vegeta
     ];
+  };
+
+  programs.zsh.shellAliases = {
+    sops-unlock = ''eval "$(${lib.getExe pkgs.load-env-age})"'';
   };
 
   programs.secretspec.enable = true;
