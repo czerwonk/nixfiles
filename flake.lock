@@ -197,11 +197,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796887678,
-        "narHash": "sha256-9G1Rj8dV8xaQT4nQfGXP7xFa/qLyjaN7CoM0QBkZ/YM=",
+        "lastModified": 1796903648,
+        "narHash": "sha256-zP07LH8buCZYlGwvQTzQYCsKqFH230y34ZXigFuBGQE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "58e306b5f2c3a29b36227502219c6605fc576e38",
+        "rev": "c8f6e4268e377f80b8139f2d03806df0a5d7cafe",
         "type": "github"
       },
       "original": {
@@ -242,11 +242,11 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1796327856,
-        "narHash": "sha256-KoM5x4aCFthtsrZbYDDV8Fxj+cL2kDlvgPOLkSUz9s8=",
+        "lastModified": 1796904178,
+        "narHash": "sha256-KS0gX8U2HODv2sf7uQkUHWDpeSopK0BpMgqlxf2F2LU=",
         "ref": "refs/heads/main",
-        "rev": "f1b5f814433647b53e41836a0c67fc82aeeb3de0",
-        "revCount": 494,
+        "rev": "709c0ef93ee6f6134c3fda09681b6e84cae93560",
+        "revCount": 495,
         "type": "git",
         "url": "ssh://git@code.routing.rocks/daniel/nixfiles.private"
       },
