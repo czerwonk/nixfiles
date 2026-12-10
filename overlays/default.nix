@@ -24,6 +24,7 @@ in
       hakanai-cli = inputs.hakanai.packages.${system}.hakanai-cli;
       net-reduce = inputs.net-reduce.packages.${system}.net-reduce;
       load-env-bw = import ../pkgs/load-env-bw { inherit pkgs lib; };
+      load-env-sops = import ../pkgs/load-env-sops { inherit pkgs lib; };
     })
     (self: super: {
       claude-code = pkgs-unstable.claude-code;

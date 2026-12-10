@@ -16,6 +16,7 @@
       hyperfine
       inspec
       lynis
+      load-env-sops
       mysql-shell
       net-reduce
       opentofu
