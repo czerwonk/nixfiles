@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.forgejo;
-  version = "v17.0.3-rootless";
+  version = "17.0.3-rootless";
 
 in
 {
