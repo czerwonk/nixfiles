@@ -189,14 +189,22 @@
             inputs.private.home
           ];
         };
+        iso-pentest = systemLib.mkISO {
+          edition = "pentest";
+          baseModule = "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-cosmic.nix";
+          extraModules = [
+            inputs.private.nixosModule
+          ];
+          extraHomeModules = [
+            inputs.private.home
+          ];
+        };
       };
 
       devShells.${system} = {
         debug = import ./shell/debug/shell.nix { inherit pkgs; };
-        dotnet = import ./shell/dotnet/shell.nix { inherit pkgs; };
         gstreamer = import ./shell/gstreamer/shell.nix { inherit pkgs; };
         java = import ./shell/java/shell.nix { inherit pkgs; };
-        javaws = import ./shell/javaws/shell.nix { inherit pkgs; };
         llm-convert = import ./shell/llm-convert/shell.nix { inherit pkgs; };
         pdf-merge = import ./shell/pdf-merge/shell.nix { inherit pkgs; };
         pentest = import ./shell/pentest/shell.nix {
@@ -205,7 +213,6 @@
         };
         performance-disk = import ./shell/performance/disk/shell.nix { inherit pkgs; };
         php = import ./shell/php/shell.nix { inherit pkgs; };
-        typescript = import ./shell/typescript/shell.nix { inherit pkgs; };
       };
     };
 }

@@ -1,10 +1,5 @@
 { pkgs, ... }:
 
 pkgs.mkShell {
-  packages = with pkgs; [
-    bcc
-    bpftrace
-    dropwatch
-    perf-tools
-  ];
+  packages = import ./packages.nix { inherit pkgs; };
 }

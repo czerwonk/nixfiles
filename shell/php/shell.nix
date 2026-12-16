@@ -1,10 +1,5 @@
 { pkgs, ... }:
 
 pkgs.mkShell {
-  packages = with pkgs; [
-    php83
-    php83Packages.composer
-    php83Packages.php-cs-fixer
-    phpactor
-  ];
+  packages = import ./packages.nix { inherit pkgs; };
 }

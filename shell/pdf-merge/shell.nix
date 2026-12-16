@@ -1,8 +1,5 @@
 { pkgs, ... }:
 
 pkgs.mkShell {
-  packages = with pkgs; [
-    poppler_utils # pdfunite *.pdf output.pdf
-    qpdf # find -name '*.pdf' | xargs -I {} qpdf --decrypt "{}" --replace-input
-  ];
+  packages = import ./packages.nix { inherit pkgs; };
 }

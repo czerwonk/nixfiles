@@ -1,8 +1,5 @@
 { pkgs, ... }:
 
 pkgs.mkShell {
-  packages = with pkgs; [
-    testdisk # contains photorec
-    jdupes
-  ];
+  packages = import ./packages.nix { inherit pkgs; };
 }
