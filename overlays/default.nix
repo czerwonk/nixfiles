@@ -30,7 +30,7 @@ in
       claude-code = pkgs-unstable.claude-code;
       davinci-resolve-studio = pkgs-unstable.davinci-resolve-studio;
       home-assistant = pkgs-unstable.home-assistant;
-      neovim-unwrapped = pkgs-unstable.neovim-unwrapped;
+      #neovim-unwrapped = pkgs-unstable.neovim-unwrapped;
       ollama-rocm = pkgs-unstable.ollama-rocm;
       rocmPackages = pkgs-unstable.rocmPackages;
       termius = pkgs-unstable.termius;
