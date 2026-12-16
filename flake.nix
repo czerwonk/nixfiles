@@ -207,7 +207,11 @@
         java = import ./shell/java/shell.nix { inherit pkgs; };
         llm-convert = import ./shell/llm-convert/shell.nix { inherit pkgs; };
         pdf-merge = import ./shell/pdf-merge/shell.nix { inherit pkgs; };
-        pentest = import ./shell/pentest/shell.nix {
+        pentest-purple = import ./shell/pentest/purple/shell.nix {
+          inherit pkgs;
+          pkgs-unstable = pkgs-unstable;
+        };
+        pentest-red = import ./shell/pentest/red/shell.nix {
           inherit pkgs;
           pkgs-unstable = pkgs-unstable;
         };
