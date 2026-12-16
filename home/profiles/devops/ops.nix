@@ -14,7 +14,6 @@
       google-cloud-sdk
       grype
       hyperfine
-      lynis
       mysql-shell
       net-reduce
       opentofu
