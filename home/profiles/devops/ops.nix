@@ -14,7 +14,6 @@
       google-cloud-sdk
       grype
       hyperfine
-      inspec
       lynis
       mysql-shell
       net-reduce
