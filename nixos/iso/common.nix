@@ -14,6 +14,9 @@
   security.auditd.enable = false;
   security.allowUserNamespaces = true;
 
+  # YubiKey smartcard access (PIV, OATH, OpenPGP), e.g. for age-plugin-yubikey
+  services.pcscd.enable = true;
+
   my.services.openssh-server = {
     enable = true;
     openFirewall = true;
