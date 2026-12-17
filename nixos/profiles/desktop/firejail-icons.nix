@@ -5,7 +5,6 @@
     (
       let
         packages = with pkgs; [
-          fractal
           firefox
           teams-for-linux
           thunderbird
