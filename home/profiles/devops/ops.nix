@@ -21,6 +21,7 @@
       syft
       termshark
       terrascan
+      testssl
       vegeta
     ];
   };
