@@ -8,6 +8,7 @@
   imports = [
     ./core.nix
     ./flatpak.nix
+    ./flipper.nix
     ./firejail-icons.nix
     ./impermanence.nix
     ./pam.nix
