@@ -7,12 +7,10 @@
       auto-key-retrieve = true;
       no-emit-version = true;
     };
-    # Access the YubiKey via pcscd and without locking it, so age-plugin-yubikey (PIV)
-    # can use it in the same session instead of requiring a re-plug
-    scdaemonSettings = {
-      disable-ccid = true;
-      pcsc-shared = true;
-    };
+    # Access the YubiKey via pcscd instead of claiming the USB interface, so other pcscd
+    # clients (age-plugin-yubikey) get it after scdaemon exits without a re-plug.
+    # No pcsc-shared: it re-selects the applet per operation, which drops the verified PIN.
+    scdaemonSettings.disable-ccid = true;
   };
 
   services.gpg-agent = {

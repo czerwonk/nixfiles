@@ -27,7 +27,8 @@
   };
 
   programs.zsh.shellAliases = {
-    sops-unlock = ''eval "$(${lib.getExe pkgs.load-env-age})"'';
+    # scdaemon holds the YubiKey exclusively; stop it so age-plugin-yubikey can reach the card
+    sops-unlock = ''gpgconf --kill scdaemon; eval "$(${lib.getExe pkgs.load-env-age})"'';
   };
 
   programs.secretspec.enable = true;
