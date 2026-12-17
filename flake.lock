@@ -242,11 +242,11 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1796904178,
-        "narHash": "sha256-KS0gX8U2HODv2sf7uQkUHWDpeSopK0BpMgqlxf2F2LU=",
+        "lastModified": 1797497927,
+        "narHash": "sha256-5sQcodqO1CrD2bMlleiU8t/2x/4wd8QfxCgfkOMa5L0=",
         "ref": "refs/heads/main",
-        "rev": "709c0ef93ee6f6134c3fda09681b6e84cae93560",
-        "revCount": 495,
+        "rev": "86ccb360b58b2dbba9da8a27e2b5f9c57e6bca0b",
+        "revCount": 496,
         "type": "git",
         "url": "ssh://git@code.routing.rocks/daniel/nixfiles.private"
       },
