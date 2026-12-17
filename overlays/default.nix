@@ -30,11 +30,9 @@ in
       claude-code = pkgs-unstable.claude-code;
       davinci-resolve-studio = pkgs-unstable.davinci-resolve-studio;
       home-assistant = pkgs-unstable.home-assistant;
-      #neovim-unwrapped = pkgs-unstable.neovim-unwrapped;
       ollama-rocm = pkgs-unstable.ollama-rocm;
       rocmPackages = pkgs-unstable.rocmPackages;
       termius = pkgs-unstable.termius;
-      vimPlugins = pkgs-unstable.vimPlugins;
       zed-editor = pkgs-unstable.zed-editor;
     })
     (import ./gnome-extensions.nix)
