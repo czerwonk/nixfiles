@@ -1,6 +1,6 @@
 local on_attach = function(client, bufnr)
   local map = function (mode, key, binding, desc)
-    vim.keymap.set(mode, key, binding, { desc = desc, noremap = true, silent = true, buffer = bufnr })
+    vim.keymap.set(mode, key, binding, { desc = desc, noremap = true, silent = true, buf = bufnr })
   end
   map({'n', 'v'}, '<leader>,', vim.lsp.buf.code_action, 'Code Action (LSP)')
   map('n', '<leader>Wa', vim.lsp.buf.add_workspace_folder, 'Add Workspace Folder (LSP)')
