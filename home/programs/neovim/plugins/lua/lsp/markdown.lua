@@ -1,6 +1,6 @@
 vim.lsp.config['marksman'] = {
   cmd = { 'marksman', 'server' },
-  filetypes = { 'markdown', 'markdown.mdx' },
+  filetypes = { 'markdown' },
   root_markers = { '.git' }
 }
 vim.lsp.enable('marksman')
