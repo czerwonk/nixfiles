@@ -35,8 +35,12 @@ let
     ".npmrc"
     ".cargo/credentials.toml"
   ];
-  # Tool caches/state (go, cargo, ansible). ~/.claude and ~/.claude.json are bound
-  # separately because the sandbox must not start without them.
+  # Tool caches/state (go, cargo, ansible), writable at their usual paths but backed by
+  # sandbox-only copies under sandboxStateDir: the host reads its real caches without verifying
+  # them (oh-my-posh's init script in ~/.cache is sourced by every shell, extracted crates and Go
+  # modules are compiled by host builds), so sandbox writes there would run outside the sandbox.
+  # ~/.claude and ~/.claude.json are bound separately because the sandbox must not start without them.
+  sandboxStateDir = "$HOME/.local/state/claude-sandbox";
   writableHomePaths = [
     ".cache"
     "go/pkg"
@@ -60,6 +64,8 @@ let
     workdir="$(${lib.getExe pkgs.git} rev-parse --show-toplevel 2>/dev/null || pwd)"
 
     extra=()
+
+    mkdir -p ${lib.concatMapStringsSep " " (path: "\"${sandboxStateDir}/${path}\"") writableHomePaths}
 
     # Git runs hooks and config-defined commands (core.hooksPath, core.fsmonitor, core.sshCommand)
     # outside the sandbox the next time I use git in this repo, so both stay read-only. The hooks
@@ -107,7 +113,9 @@ let
                                   --bind "$HOME/.claude" "$HOME/.claude" \
                                   --bind "$HOME/.claude.json" "$HOME/.claude.json" \
                                   ${
-                                    lib.concatMapStrings (path: "--bind-try \"$HOME/${path}\" \"$HOME/${path}\" ") writableHomePaths
+                                    lib.concatMapStrings (
+                                      path: "--bind \"${sandboxStateDir}/${path}\" \"$HOME/${path}\" "
+                                    ) writableHomePaths
                                   }\
                                   --bind "$workdir" "$workdir" \
                                   --tmpfs "$XDG_RUNTIME_DIR" \

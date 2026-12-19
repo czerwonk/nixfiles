@@ -1,6 +1,16 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 let
+  # Zed's own cache (and that of everything started from its terminal), separate from ~/.cache:
+  # the host reads its cache without verifying it (oh-my-posh's init script is sourced by every
+  # shell, Go's build cache is linked into host builds), so sandbox writes there would run outside.
+  sandboxCacheDir = "${config.home.homeDirectory}/.local/state/zed-sandbox/cache";
+
   zedProfile = pkgs.writeText "zed.profile" ''
     # basic filesystem protection
     read-only ~
@@ -43,8 +53,10 @@ let
     read-write ~/.config/zed
     whitelist ~/.local/share/zed
     read-write ~/.local/share/zed
-    whitelist ~/.cache
-    read-write ~/.cache
+    mkdir ${sandboxCacheDir}
+    whitelist ${sandboxCacheDir}
+    read-write ${sandboxCacheDir}
+    env XDG_CACHE_HOME=${sandboxCacheDir}
 
     # tool config for the terminal
     whitelist ~/.config/git
@@ -123,8 +135,6 @@ let
     whitelist ~/go
     read-write ~/go
     read-only ~/go/bin
-    whitelist ~/.cache/go-build
-    read-write ~/.cache/go-build
 
     # allow dotnet
     whitelist ~/.dotnet
