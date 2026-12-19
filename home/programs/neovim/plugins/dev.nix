@@ -28,54 +28,9 @@ with lib;
           type = "lua";
           config = builtins.readFile ./lua/conform.lua;
         }
-        {
-          plugin = nvim-dap;
-          type = "lua";
-          config = builtins.readFile ./lua/dap.lua;
-        }
-        {
-          plugin = nvim-dap-virtual-text;
-          type = "lua";
-          config = "require('nvim-dap-virtual-text').setup()";
-        }
-        {
-          plugin = nvim-dap-ui;
-        }
-        {
-          plugin = nvim-dap-go;
-          type = "lua";
-          config = "require('dap-go').setup()";
-        }
-        {
-          plugin = nvim-dap-lldb;
-          type = "lua";
-          config = ''
-            require('dap-lldb').setup {
-              codelldb_path = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb",
-            }
-          '';
-        }
-        {
-          plugin = pkgs.vimPlugins.neotest;
-          type = "lua";
-          config = builtins.readFile ./lua/test.lua;
-        }
-        {
-          plugin = neotest-go;
-        }
-        {
-          plugin = neotest-python;
-        }
-        {
-          plugin = neotest-dotnet;
-        }
-        {
-          plugin = neotest-rust;
-        }
       ];
       extraPackages = with pkgs; [
         bash-language-server
-        cargo-nextest
         dockerfile-language-server
         helm-ls
         lua-language-server

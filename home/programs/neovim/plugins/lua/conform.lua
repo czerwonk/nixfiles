@@ -7,18 +7,11 @@ conform.setup {
     lsp_format = 'fallback',
   },
   formatters_by_ft = {
-    css = { 'prettierd' },
-    html = { 'prettierd' },
-    javascript = { 'prettierd' },
     json = { 'prettierd' },
     lua = { 'stylua' },
     markdown = { 'prettierd' },
     nix = { 'nixfmt' },
-    php = { 'php_cs_fixer' },
-    python = { 'black' },
-    rust = { "rustfmt" },
     sh = { 'shfmt', 'trim_whitespace' },
-    typescript = { 'prettierd' },
     yaml = { 'prettierd' },
     zsh = { 'shfmt', 'trim_whitespace' },
     ['_'] = { 'trim_whitespace' },
@@ -45,33 +38,14 @@ conform.setup {
         '--space-redirects',
       },
     },
-    php_cs_fixer = {
-      command = 'php-cs-fixer',
-      args = {
-        'fix',
-        '--rules=@PSR12,@Symfony',
-        '--using-cache=no',
-        '--no-interaction',
-        '--quiet',
-        '$FILENAME',
-      },
-      stdin = false,
-    },
   },
 }
 
 local format_for_extensions = {
   'bash',
-  'css',
-  'html',
-  'js',
   'json',
   'nix',
-  'py',
-  'rb',
-  'rs',
   'sh',
-  'ts',
   'yaml',
   'yml'
 }
