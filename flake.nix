@@ -207,7 +207,7 @@
       devShells.${system} = {
         debug = util.mkToolsetShell pkgs [ ./toolsets/debug.nix ];
         gstreamer = pkgs.mkShell {
-          buildInputs = util.importToolsets pkgs [ ./toolsets/gstreamer.nix ];
+          buildInputs = util.toolsetPackages pkgs [ ./toolsets/gstreamer.nix ];
         };
         java = util.mkToolsetShell pkgs [ ./toolsets/java.nix ];
         llm-convert = util.mkToolsetShell pkgs [ ./toolsets/llm-convert.nix ];

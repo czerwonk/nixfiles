@@ -1,9 +1,10 @@
 { pkgs }:
 
-with pkgs;
-[
-  bcc
-  bpftrace
-  dropwatch
-  perf-tools
-]
+{
+  packages = with pkgs; [
+    bcc
+    bpftrace
+    dropwatch
+    perf-tools
+  ];
+}

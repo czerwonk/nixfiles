@@ -7,7 +7,9 @@ let
     }
   );
 in
-[
-  jdk
-  pkgs.jdt-language-server
-]
+{
+  packages = [
+    jdk
+    pkgs.jdt-language-server
+  ];
+}

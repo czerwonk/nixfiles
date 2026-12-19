@@ -3,7 +3,7 @@
 {
   home = {
     packages = with pkgs; [
-      python313Packages.black
+      python3Packages.black
       pyright
     ];
   };

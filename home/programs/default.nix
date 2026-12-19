@@ -8,6 +8,7 @@
     ./gpg
     ./hakanai
     ./neovim
+    ./python
     ./oh-my-posh
     ./ssh
     ./television
