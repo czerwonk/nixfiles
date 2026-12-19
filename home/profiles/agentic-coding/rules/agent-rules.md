@@ -59,6 +59,7 @@ For every change, including one-off changes - with OpenSpec per `tasks.md` item:
 - Keep it simple, avoid premature optimization, prefer readable over clever code
 - Tests with more than one assertion give context on failure (e.g. assertion messages / description strings)
 - Comments explain why, not what: non-obvious logic, business rules, workarounds (with TODO/FIXME), API docs for public interfaces. No comments that restate the code - prefer descriptive names and small functions instead
+- Comments stay about the code they're attached to - no callers, consumers, other files or their internals, that goes stale fast. Keep them short
 - Trim trailing whitespace, no trailing blank lines at end of file, consistent indentation
 ## 9. Security
 - **Never read production credentials unless I explicitly ask for it in the current request** - not to debug, not to "check the config", not via a detour (`cat`, `grep`, `env`, `printenv`, a script, a subagent). This covers:
@@ -84,13 +85,13 @@ For every change, including one-off changes - with OpenSpec per `tasks.md` item:
   - Interactive aliases apply (`grep` is ugrep) - use `command grep` when GNU behaviour matters
   - This applies to tool calls and to commands you give me to run; script files with a bash shebang run in bash and may use bash syntax
 - Missing tools: use `nix shell nixpkgs#<package> -c <command>` (or `nix run`); never install globally (`nix profile install`, `cargo install`, `go install`, `npm -g`, `pip install --user`, `curl | sh`)
-- Containers: **there is no Docker, only Podman** - `podman` talks to the host's rootless podman service (remote mode, `CONTAINER_HOST`), so images, containers and volumes live on the host; use `podman` (`podman build`, `podman run`, `podman compose`), `docker` is just an alias on the workstation; Dockerfiles work as they are
+- Containers: **there is no Docker, only Podman** - `podman` talks to a dedicated rootless podman service on the host (user `claude-podman`, remote mode, `CONTAINER_HOST`), so images, containers and volumes live on the host, separate from mine; use `podman` (`podman build`, `podman run`, `podman compose`), `docker` is just an alias on the workstation; Dockerfiles work as they are
 - Every podman call is reviewed by me before it runs, so:
-  - Bind mounts (`-v`, `--volume`, `--mount`) only for paths inside the project; podman runs on the host (remote mode), so paths resolve there and the sandbox's private `/tmp` is not reachable; **never mount anything outside the project** - no `$HOME` or paths in it outside the project, no `/`, `/tmp`, `/etc`, `/run`, `/nix`, `/var`, no sockets (podman/docker socket, ssh/gpg agent)
+  - Bind mounts (`-v`, `--volume`, `--mount`) only for paths inside the project; podman runs on the host (remote mode), so paths resolve there and the sandbox's private `/tmp` is not reachable; the project is accessible to `claude-podman` via ACLs, but container users other than root only get the files' "other" permissions; **never mount anything outside the project** - no `$HOME` or paths in it outside the project, no `/`, `/tmp`, `/etc`, `/run`, `/nix`, `/var`, no sockets (podman/docker socket, ssh/gpg agent)
   - No `--privileged`, `--cap-add`, `--device`, `--security-opt`, `--pid=host`, `--userns=host`, `--ipc=host`
 ## 11. Verification Honesty
 - At the end of each task, list what was not verified, e.g.: not checked in a browser, not run against a real database, no CI pipeline run, image not built, changes left uncommitted (one-off changes) or branch not yet merged
-- If the sandbox blocks git, a linter, podman or a network fetch, say so immediately and name the blocked path/command - don't retry or work around it. If the podman socket is missing, the host's `podman.socket` isn't running: ask me to start it
+- If the sandbox blocks git, a linter, podman or a network fetch, say so immediately and name the blocked path/command - don't retry or work around it. If the podman socket (`/run/claude-podman/podman.sock`) is missing, the `podman-claude.socket` user unit of `claude-podman` isn't running: ask me to start it
 ## 12. Dependencies
 - Avoid new external dependencies unless necessary; state the reason when adding one
 - New projects only, before the first commit: use the latest versions and the current patch release of the toolchain (Go, Rust, Node, ...) and update indirect dependencies too (`go get -u ./... && go mod tidy`, `cargo update`, `npm update`)

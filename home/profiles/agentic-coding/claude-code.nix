@@ -35,10 +35,8 @@ let
     ".npmrc"
     ".cargo/credentials.toml"
   ];
-  # Tool caches/state (go, cargo, ansible), writable at their usual paths but backed by
-  # sandbox-only copies under sandboxStateDir: the host reads its real caches without verifying
-  # them (oh-my-posh's init script in ~/.cache is sourced by every shell, extracted crates and Go
-  # modules are compiled by host builds), so sandbox writes there would run outside the sandbox.
+  # Tool caches, backed by sandbox-only copies: the host uses its caches without verifying them,
+  # so writes to the real ones could run code outside the sandbox.
   # ~/.claude and ~/.claude.json are bound separately because the sandbox must not start without them.
   sandboxStateDir = "$HOME/.local/state/claude-sandbox";
   writableHomePaths = [
@@ -48,15 +46,18 @@ let
     ".cargo/git"
     ".ansible"
   ];
-  # Only these runtime dirs are reachable: the gpg/ssh agent for git push/signing and podman state.
-  # Everything else in $XDG_RUNTIME_DIR would allow running commands outside the sandbox
-  # (systemd --user, tmux, nvim) or reading secrets (session bus, keyring). The podman API socket
-  # is bound separately (see claude-code-bwrapped).
+  # Only these runtime dirs are reachable: the gpg/ssh agent for git push/signing and registry
+  # logins. Everything else in $XDG_RUNTIME_DIR would allow running commands outside the sandbox
+  # (systemd --user, tmux, nvim) or reading secrets (session bus, keyring).
   runtimeDirs = [
     "gnupg"
     "containers"
-    "libpod"
   ];
+
+  podmanUser = "claude-podman";
+  podmanSocket = "/run/${podmanUser}/podman.sock";
+  setfacl = lib.getExe' pkgs.acl "setfacl";
+  getfacl = lib.getExe' pkgs.acl "getfacl";
 
   claude-code-bwrapped = pkgs.writeShellScriptBin "claude" ''
     # Bind the whole repository, not only the current directory, so .git stays writable
@@ -77,11 +78,28 @@ let
     fi
 
     # Rootless podman can't run inside bwrap (no /sys/fs/cgroup, single-ID user namespace,
-    # NoNewPrivs blocks newuidmap), so podman runs in remote mode against the host's rootless
-    # service. Only the API socket is bound; every podman call is reviewed (managed-settings.nix).
-    podman_socket="$XDG_RUNTIME_DIR/podman/podman.sock"
-    if [ -S "$podman_socket" ]; then
-      extra+=(--bind "$podman_socket" "$podman_socket" --setenv CONTAINER_HOST "unix://$podman_socket")
+    # NoNewPrivs blocks newuidmap), so podman runs in remote mode against a rootless user without
+    # access to $HOME. Only the API socket is bound; every podman call is reviewed.
+    if [ -S "${podmanSocket}" ] && [ -w "${podmanSocket}" ]; then
+      # Bind mounts need the podman user to reach the repository: traverse-only above it,
+      # read-write inside (once, with default ACLs for new files). Symlinks are skipped, so the
+      # grant can't reach their targets.
+      case "$workdir" in
+        "$HOME"/*)
+          dir="$(dirname "$workdir")"
+          while :; do
+            ${setfacl} -m "u:${podmanUser}:x" "$dir"
+            [ "$dir" = "$HOME" ] && break
+            dir="$(dirname "$dir")"
+          done
+          if ! ${getfacl} -p --omit-header "$workdir" | grep -q '^default:user:${podmanUser}:'; then
+            echo "claude: granting ${podmanUser} access to $workdir" >&2
+            find "$workdir" ! -type l -exec ${setfacl} -m "u:${podmanUser}:rwX" {} + || true
+            find "$workdir" -type d -exec ${setfacl} -m "d:u:${podmanUser}:rwX,d:u:$USER:rwX" {} + || true
+          fi
+          ;;
+      esac
+      extra+=(--bind "${podmanSocket}" "${podmanSocket}" --setenv CONTAINER_HOST "unix://${podmanSocket}")
     fi
 
     # The Wayland socket enables pasting images (Claude Code reads them via wl-paste). Accepted
@@ -94,8 +112,7 @@ let
     # /tmp and $XDG_RUNTIME_DIR are private (host sockets like X11 or systemd --user would allow
     # escaping). Order matters: later binds override earlier ones, so the workdir (possibly inside
     # ~/Projects) comes after the read-only paths and the git read-only paths come last.
-    # A private PID namespace hides host processes (their cmdline/environ in /proc); secrets
-    # exported by sops-unlock (load-env-age) or a Bitwarden session are dropped from the env.
+    # A private PID namespace hides host processes; secrets exported in the calling shell are dropped.
     exec ${lib.getExe pkgs.bubblewrap} --unshare-pid \
                                   --die-with-parent \
                                   --unsetenv SOPS_AGE_KEY \

@@ -6,9 +6,8 @@
 }:
 
 let
-  # Zed's own cache (and that of everything started from its terminal), separate from ~/.cache:
-  # the host reads its cache without verifying it (oh-my-posh's init script is sourced by every
-  # shell, Go's build cache is linked into host builds), so sandbox writes there would run outside.
+  # Cache separate from ~/.cache: the host uses its cache without verifying it, so writes to it
+  # could run code outside the sandbox.
   sandboxCacheDir = "${config.home.homeDirectory}/.local/state/zed-sandbox/cache";
 
   zedProfile = pkgs.writeText "zed.profile" ''
@@ -30,7 +29,6 @@ let
     whitelist ''${RUNUSER}/pipewire-*
     whitelist ''${RUNUSER}/wayland-*
     whitelist ''${RUNUSER}/gnupg
-    whitelist ''${RUNUSER}/podman/podman.sock
     whitelist ''${RUNUSER}/keyring
 
     # The session bus allows starting commands outside the sandbox (systemd-run --user), so only
@@ -104,9 +102,9 @@ let
     whitelist ~/.ssh/config
     env SSH_AUTH_SOCK=/run/user/1000/gnupg/S.gpg-agent.ssh
 
-    # allow podman (remote mode against the host's rootless service, so no local storage)
+    # allow podman (remote mode against a rootless user without access to $HOME)
     whitelist ~/.docker
-    env CONTAINER_HOST=unix:///run/user/1000/podman/podman.sock
+    env CONTAINER_HOST=unix:///run/claude-podman/podman.sock
 
     # allow shell and history
     whitelist ~/.zshrc
