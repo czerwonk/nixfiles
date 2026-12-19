@@ -6,6 +6,7 @@
     ../../../home/profiles/desktop/cosmic
     ../../../home/profiles/desktop/workstation.nix
     ../../../home/profiles/devops
+    ../../../home/profiles/pentest
   ]
   ++ extraHomeModules;
 }
