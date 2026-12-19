@@ -18,7 +18,6 @@ let
     DB_HOSTNAME = "immich_postgres";
     DB_USERNAME = databaseUsername;
     DB_DATABASE_NAME = databaseName;
-    DB_PASSWORD = cfg.databasePassword;
     REDIS_HOSTNAME = "immich_redis";
     TZ = "Europe/Berlin";
   };
@@ -35,9 +34,14 @@ in
         default = "/data/photos";
       };
 
-      databasePassword = mkOption {
-        type = types.str;
-        description = "Password for the PostgreSQL database";
+      serverEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the server container with DB_PASSWORD, read at container start";
+      };
+
+      databaseEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the PostgreSQL container with POSTGRES_PASSWORD, read at container start";
       };
     };
   };
@@ -80,6 +84,7 @@ in
         user = "1000";
 
         environment = environment;
+        environmentFiles = [ cfg.serverEnvironmentFile ];
 
         volumes = [
           "${cfg.dataDir}:/usr/src/app/upload"
@@ -135,10 +140,10 @@ in
         ];
 
         environment = {
-          POSTGRES_PASSWORD = cfg.databasePassword;
           POSTGRES_USER = databaseUsername;
           POSTGRES_DB = databaseName;
         };
+        environmentFiles = [ cfg.databaseEnvironmentFile ];
 
         volumes = [
           "immich_pgdata:/var/lib/postgresql/data"

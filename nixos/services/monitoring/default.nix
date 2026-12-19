@@ -21,9 +21,9 @@ in
     my.services.monitoring = {
       enable = mkEnableOption "Prometheus Monitoring Stack";
 
-      pagerdutyToken = mkOption {
-        type = types.str;
-        description = mdDoc "Pagerduty Events API Token";
+      alertmanagerEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for Alertmanager with PAGERDUTY_TOKEN (Events API token), read at service start";
       };
     };
   };

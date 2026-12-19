@@ -22,14 +22,9 @@ in
         description = "Client ID to use with Yubico API";
       };
 
-      yubico_api_key = mkOption {
-        type = types.str;
-        description = "Secret API Key to use with Yubico API";
-      };
-
-      admin_token = mkOption {
-        type = types.str;
-        description = "Admin Token to access the admin interface";
+      environmentFile = mkOption {
+        type = types.path;
+        description = "Environment file with ADMIN_TOKEN and YUBICO_SECRET_KEY, read at container start";
       };
     };
   };
@@ -49,12 +44,11 @@ in
           ROCKET_PORT = "8085";
           DOMAIN = "https://vaultwarden.routing.rocks";
           YUBICO_CLIENT_ID = cfg.yubico_client_id;
-          YUBICO_SECRET_KEY = cfg.yubico_api_key;
-          ADMIN_TOKEN = cfg.admin_token;
           SIGNUPS_ALLOWED = "false";
           INVITATIONS_ALLOWED = "false";
           EMAIL_CHANGE_ALLOWED = "false";
         };
+        environmentFiles = [ cfg.environmentFile ];
 
         ports = [
           "127.0.0.1:8085:8085"

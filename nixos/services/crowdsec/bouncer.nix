@@ -10,7 +10,7 @@ with lib;
 let
   cfg = config.my.services.crowdsec;
   configFile = pkgs.writeText "crowdsec-firewall-bouncer.yaml" ''
-    api_key: ${cfg.bouncerApiKey}
+    api_key: ''${BOUNCER_API_KEY}
     api_url: http://127.0.0.1:8000
     blacklists_ipv4: blocklist-v4
     blacklists_ipv6: blocklist-v6
@@ -89,6 +89,7 @@ in
 
           ExecStartPost = "${pkgs.coreutils}/bin/sleep 0.2";
 
+          EnvironmentFile = cfg.bouncerEnvironmentFile;
           ExecStart = "${pkgs.crowdsec-firewall-bouncer}/bin/cs-firewall-bouncer -c ${configFile}";
           ExecStartPre = [ "${pkgs.crowdsec-firewall-bouncer}/bin/cs-firewall-bouncer -t -c ${configFile}" ];
         };

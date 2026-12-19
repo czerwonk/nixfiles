@@ -33,13 +33,6 @@ let
     ES_PORT = "9200";
 
     VAPID_PUBLIC_KEY = "BDSxNZhhbdxNTKBfSdhdHQG9Dh0n0id2447p8h3bN46hLMcFNJCnxdQ0wn5iiOME2b5DReqcT2h8PibOFUmdajg=";
-    VAPID_PRIVATE_KEY = "${cfg.vapipPrivateKey}";
-    SECRET_KEY_BASE = "${cfg.secretKeyBase}";
-    OTP_SECRET = "${cfg.otpSecret}";
-
-    ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY = "${cfg.recordEncryptionDeterministicKey}";
-    ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT = "${cfg.recordEncryptionKeyDerivationSalt}";
-    ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY = "${cfg.recordEncryptionPrimaryKey}";
   };
 
 in
@@ -48,28 +41,9 @@ in
     my.services.mastodon = {
       enable = mkEnableOption "Mastodon";
 
-      vapipPrivateKey = mkOption {
-        type = types.str;
-      };
-
-      secretKeyBase = mkOption {
-        type = types.str;
-      };
-
-      otpSecret = mkOption {
-        type = types.str;
-      };
-
-      recordEncryptionDeterministicKey = mkOption {
-        type = types.str;
-      };
-
-      recordEncryptionKeyDerivationSalt = mkOption {
-        type = types.str;
-      };
-
-      recordEncryptionPrimaryKey = mkOption {
-        type = types.str;
+      environmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the web, streaming and sidekiq containers with VAPID_PRIVATE_KEY, SECRET_KEY_BASE, OTP_SECRET and ACTIVE_RECORD_ENCRYPTION_{DETERMINISTIC_KEY,KEY_DERIVATION_SALT,PRIMARY_KEY}, read at container start";
       };
     };
   };
@@ -156,6 +130,7 @@ in
         ];
 
         environment = env;
+        environmentFiles = [ cfg.environmentFile ];
 
         volumes = [
           "mastodon_system-data:/opt/mastodon/public/system"
@@ -185,6 +160,7 @@ in
         ];
 
         environment = env;
+        environmentFiles = [ cfg.environmentFile ];
 
         dependsOn = [
           "mastodon-db"
@@ -207,6 +183,7 @@ in
         ];
 
         environment = env;
+        environmentFiles = [ cfg.environmentFile ];
 
         volumes = [
           "mastodon_system-data:/opt/mastodon/public/system"

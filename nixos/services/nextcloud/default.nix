@@ -18,19 +18,24 @@ in
     my.services.nextcloud = {
       enable = mkEnableOption "Nextcloud (All In One)";
 
-      databasePassword = mkOption {
-        type = types.str;
-        description = "Password for the PostgreSQL database";
+      databaseEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the PostgreSQL container with POSTGRES_PASSWORD, read at container start";
       };
 
-      redisPassword = mkOption {
-        type = types.str;
-        description = "Password for Redis";
+      nextcloudEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the Nextcloud container with POSTGRES_PASSWORD, REDIS_HOST_PASSWORD and ADMIN_PASSWORD, read at container start";
       };
 
-      nextcloudPassword = mkOption {
-        type = types.str;
-        description = "Password for the admin account";
+      redisEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the Redis container with REDIS_HOST_PASSWORD, read at container start";
+      };
+
+      notifyPushEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the notify_push container with REDIS_HOST_PASSWORD and POSTGRES_PASSWORD, read at container start";
       };
     };
   };
@@ -120,10 +125,10 @@ in
         environment = {
           POSTGRES_USER = "nextcloud";
           POSTGRES_DB = "nextcloud_database";
-          POSTGRES_PASSWORD = "${cfg.databasePassword}";
           TZ = "${timezone}";
           PGTZ = "${timezone}";
         };
+        environmentFiles = [ cfg.databaseEnvironmentFile ];
 
         volumes = [
           "nextcloud_aio_database:/var/lib/postgresql/data:rw"
@@ -144,14 +149,11 @@ in
           NEXTCLOUD_HOST = "nextcloud-aio-nextcloud";
           NEXTCLOUD_DATA_DIR = "/mnt/ncdata";
           POSTGRES_HOST = "nextcloud-aio-database";
-          POSTGRES_PASSWORD = "${cfg.databasePassword}";
           POSTGRES_DB = "nextcloud_database";
           POSTGRES_USER = "nextcloud";
           REDIS_HOST = "nextcloud-aio-redis";
-          REDIS_HOST_PASSWORD = "${cfg.redisPassword}";
           NC_DOMAIN = "${nextcloudDomain}";
           ADMIN_USER = "admin";
-          ADMIN_PASSWORD = "${cfg.nextcloudPassword}";
           OVERWRITEHOST = "${nextcloudDomain}";
           OVERWRITEPROTOCOL = "https";
           COLLABORA_ENABLED = "no";
@@ -171,6 +173,7 @@ in
           APACHE_HOST = "nextcloud-aio-apache";
           APACHE_PORT = "11000";
         };
+        environmentFiles = [ cfg.nextcloudEnvironmentFile ];
 
         volumes = [
           "nextcloud_aio_nextcloud:/var/www/html:rw"
@@ -195,8 +198,8 @@ in
 
         environment = {
           TZ = "${timezone}";
-          REDIS_HOST_PASSWORD = "${cfg.redisPassword}";
         };
+        environmentFiles = [ cfg.redisEnvironmentFile ];
 
         volumes = [
           "nextcloud_aio_redis:/data:rw"
@@ -217,12 +220,11 @@ in
           NC_DOMAIN = "${nextcloudDomain}";
           NEXTCLOUD_HOST = "nextcloud-aio-nextcloud";
           REDIS_HOST = "nextcloud-aio-redis";
-          REDIS_HOST_PASSWORD = "${cfg.redisPassword}";
           POSTGRES_HOST = "nextcloud-aio-database";
-          POSTGRES_PASSWORD = "${cfg.databasePassword}";
           POSTGRES_DB = "nextcloud_database";
           POSTGRES_USER = "nextcloud";
         };
+        environmentFiles = [ cfg.notifyPushEnvironmentFile ];
 
         volumes = [
           "nextcloud_aio_nextcloud:/nextcloud:ro"

@@ -18,14 +18,14 @@ in
     my.services.matrix = {
       enable = mkEnableOption "Matrix";
 
-      databasePassword = mkOption {
-        type = types.str;
-        description = "Password for the PostgreSQL database";
+      databaseEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the PostgreSQL container with POSTGRES_PASSWORD, read at container start";
       };
 
-      syncv3Secret = mkOption {
-        type = types.str;
-        description = "Secret for the sliding sync proxy";
+      slidingSyncEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the sliding sync proxy with SYNCV3_DB (\"user=synapse dbname=syncv3 sslmode=disable host=matrix-db password='...'\") and SYNCV3_SECRET, read at container start";
       };
     };
   };
@@ -96,11 +96,11 @@ in
         ];
 
         environment = {
-          POSTGRES_PASSWORD = cfg.databasePassword;
           POSTGRES_USER = "synapse";
           POSTGRES_DB = "synapse";
           POSTGRES_INITDB_ARGS = "--encoding='UTF8' --lc-collate='C' --lc-ctype='C'";
         };
+        environmentFiles = [ cfg.databaseEnvironmentFile ];
 
         volumes = [
           "matrix_db_data:/var/lib/postgresql/data"
@@ -118,9 +118,8 @@ in
 
         environment = {
           SYNCV3_SERVER = "https://matrix.routing.rocks";
-          SYNCV3_DB = "user=synapse dbname=syncv3 sslmode=disable host=matrix-db password='${cfg.databasePassword}'";
-          SYNCV3_SECRET = cfg.syncv3Secret;
         };
+        environmentFiles = [ cfg.slidingSyncEnvironmentFile ];
 
         dependsOn = [
           "matrix-synapse"

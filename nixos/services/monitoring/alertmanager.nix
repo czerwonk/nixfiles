@@ -12,6 +12,7 @@ in
       enable = true;
       listenAddress = "127.0.0.1";
       webExternalUrl = "https://alertmanager.routing.rocks";
+      environmentFile = cfg.alertmanagerEnvironmentFile;
       configuration = {
         route = {
           group_by = [ "..." ];
@@ -23,7 +24,7 @@ in
             name = "pagerduty";
             pagerduty_configs = [
               {
-                routing_key = config.my.services.monitoring.pagerdutyToken;
+                routing_key = "$PAGERDUTY_TOKEN";
                 send_resolved = true;
                 severity = "{{ .GroupLabels.severity }}";
               }

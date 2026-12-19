@@ -46,14 +46,14 @@ in
         default = "/var/lib/unifi";
       };
 
-      databasePassword = mkOption {
-        description = "Database user password";
-        type = types.str;
+      environmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the UniFi container with MONGO_PASS, read at container start";
       };
 
-      databaseRootPassword = mkOption {
-        description = "Database root user password";
-        type = types.str;
+      databaseEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file for the MongoDB container with MONGO_INITDB_ROOT_PASSWORD and MONGO_PASS, read at container start";
       };
     };
   };
@@ -106,12 +106,12 @@ in
           PGID = "1000";
           TZ = "Europe/Berlin";
           MONGO_USER = "unifi";
-          MONGO_PASS = cfg.databasePassword;
           MONGO_HOST = "unifi-db";
           MONGO_PORT = "27017";
           MONGO_DBNAME = "unifi";
           MONGO_AUTHSOURCE = "admin";
         };
+        environmentFiles = [ cfg.environmentFile ];
 
         ports = [
           "8443:8443"
@@ -134,12 +134,11 @@ in
 
         environment = {
           MONGO_INITDB_ROOT_USERNAME = "root";
-          MONGO_INITDB_ROOT_PASSWORD = cfg.databaseRootPassword;
           MONGO_USER = "unifi";
-          MONGO_PASS = cfg.databasePassword;
           MONGO_DBNAME = "unifi";
           MONGO_AUTHSOURCE = "admin";
         };
+        environmentFiles = [ cfg.databaseEnvironmentFile ];
 
         autoStart = true;
         extraOptions = [

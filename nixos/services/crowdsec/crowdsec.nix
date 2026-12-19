@@ -11,7 +11,7 @@ let
   cfg = config.my.services.crowdsec;
   registerBouncer = pkgs.writeShellScript "crowdsec-register-bouncer" ''
     if ! /run/current-system/sw/bin/cscli bouncers list | ${lib.getExe pkgs.gnugrep} -q 'firewall-bouncer'; then
-      /run/current-system/sw/bin/cscli bouncers add "firewall-bouncer" --key "${cfg.bouncerApiKey}"
+      /run/current-system/sw/bin/cscli bouncers add "firewall-bouncer" --key "$BOUNCER_API_KEY"
     fi
   '';
 
@@ -21,9 +21,9 @@ in
     my.services.crowdsec = {
       enable = mkEnableOption "CrowSec Security Engine (including firewall-bouncer for nftables)";
 
-      bouncerApiKey = mkOption {
-        type = types.str;
-        description = "API key to use for bouncer to communicate with the crowdsec engine";
+      bouncerEnvironmentFile = mkOption {
+        type = types.path;
+        description = "Environment file with BOUNCER_API_KEY (used by the bouncer to communicate with the crowdsec engine), read at service start";
       };
 
       autoStart = mkOption {
@@ -89,6 +89,7 @@ in
       wantedBy = mkIf (!cfg.autoStart) (lib.mkForce [ ]);
       serviceConfig = {
         ExecStartPre = lib.mkIf (cfg.enableMitigation) [ registerBouncer ];
+        EnvironmentFile = lib.mkIf (cfg.enableMitigation) cfg.bouncerEnvironmentFile;
         # user.max_user_namespaces is set to 0 by the server hardening profile
         # (security.allowUserNamespaces = false), which makes systemd fail to
         # set up PrivateUsers with ENOSPC ("No space left on device").

@@ -240,13 +240,32 @@
         "type": "github"
       }
     },
-    "private": {
+    "nixpkgs_4": {
       "locked": {
-        "lastModified": 1797497927,
-        "narHash": "sha256-5sQcodqO1CrD2bMlleiU8t/2x/4wd8QfxCgfkOMa5L0=",
+        "lastModified": 1792116957,
+        "narHash": "sha256-EjZqHKObBfIOeHZnMRVV87HB3pPq/WBkmRJWyFxmZu8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f20cd90e28fe0403873f473b29e42662cd86e8c4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "private": {
+      "inputs": {
+        "sops-nix": "sops-nix"
+      },
+      "locked": {
+        "lastModified": 1797717545,
+        "narHash": "sha256-Q2T+moAeRay6FGbnPboF4pRSFsP5tN5DIj2Ti0J8x1w=",
         "ref": "refs/heads/main",
-        "rev": "86ccb360b58b2dbba9da8a27e2b5f9c57e6bca0b",
-        "revCount": 496,
+        "rev": "90c1fea92aeba841096be53913edf6ab48b1eab4",
+        "revCount": 497,
         "type": "git",
         "url": "ssh://git@code.routing.rocks/daniel/nixfiles.private"
       },
@@ -283,6 +302,24 @@
       "original": {
         "owner": "czerwonk",
         "repo": "routing-rocks-policy-role",
+        "type": "github"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1796436265,
+        "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
         "type": "github"
       }
     }

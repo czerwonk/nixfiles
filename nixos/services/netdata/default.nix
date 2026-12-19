@@ -9,6 +9,20 @@ with lib;
 
 let
   cfg = config.my.services.netdata;
+  streamConfigDir = "/run/netdata-stream";
+  streamConfigTemplate = pkgs.writeText "stream.conf" ''
+    [stream]
+      enabled = ${if cfg.receiver then "no" else "yes"}
+      destination = netdata.routing.rocks
+      api key = ''${NETDATA_STREAM_API_KEY}
+    ${optionalString (cfg.receiver) ''
+
+      [''${NETDATA_STREAM_API_KEY}]
+        enabled = yes
+        allow from = 2001:678:1e0:*
+        default memory mode = dbengine
+    ''}
+  '';
 
 in
 {
@@ -19,6 +33,11 @@ in
       type = types.bool;
       default = false;
       description = "Wether the node should receive metrics from other nodes";
+    };
+
+    my.services.netdata.streamEnvironmentFile = mkOption {
+      type = types.path;
+      description = "Environment file with NETDATA_STREAM_API_KEY, read at service start";
     };
   };
 
@@ -34,19 +53,30 @@ in
           "accept a streaming request every seconds" = 0;
         };
       };
-      configDir."stream.conf" = pkgs.writeText "stream.conf" ''
-        [stream]
-          enabled = ${if cfg.receiver then "no" else "yes"}
-          destination = netdata.routing.rocks
-          api key = b0c88ae5-53e1-4ef7-9083-42ec8ef77a18
-        ${optionalString (cfg.receiver) ''
+      configDir."stream.conf" = "${streamConfigDir}/stream.conf";
+    };
 
-          [b0c88ae5-53e1-4ef7-9083-42ec8ef77a18]
-            enabled = yes
-            allow from = 2001:678:1e0:*
-            default memory mode = dbengine
-        ''}
-      '';
+    # Renders the stream config with the API key at runtime, keeping the key out of the Nix store.
+    systemd.services.netdata-stream-config = {
+      description = "Netdata stream configuration";
+      before = [ "netdata.service" ];
+      requiredBy = [ "netdata.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        EnvironmentFile = cfg.streamEnvironmentFile;
+        Group = config.services.netdata.group;
+        UMask = "0027";
+        RuntimeDirectory = baseNameOf streamConfigDir;
+        RuntimeDirectoryMode = "0750";
+        ExecStart = "${lib.getExe pkgs.envsubst} -no-unset -no-empty -i ${streamConfigTemplate} -o ${streamConfigDir}/stream.conf";
+
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        PrivateNetwork = true;
+        NoNewPrivileges = true;
+      };
     };
 
     services.caddy.virtualHosts."netdata.routing.rocks" = mkIf cfg.receiver {

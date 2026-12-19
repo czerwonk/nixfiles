@@ -16,9 +16,9 @@ in
     my.services.nordvpn = {
       enable = mkEnableOption "NordVPN traffic routing";
 
-      token = mkOption {
-        type = types.str;
-        description = "Token to start VPN connection";
+      environmentFile = mkOption {
+        type = types.path;
+        description = "Environment file with TOKEN (to start the VPN connection), read at container start";
       };
 
       country = mkOption {
@@ -94,9 +94,9 @@ in
         environment = {
           CONNECT = "${cfg.country}";
           TECHNOLOGY = "NordLynx";
-          TOKEN = "${cfg.token}";
           NET_LOCAL = "${cfg.subnet}";
         };
+        environmentFiles = [ cfg.environmentFile ];
       };
     };
   };
