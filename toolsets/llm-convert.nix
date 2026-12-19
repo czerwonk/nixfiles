@@ -1,8 +1,6 @@
 { pkgs }:
 
 {
-  packages = [ ];
-
   python =
     ps: with ps; [
       gguf

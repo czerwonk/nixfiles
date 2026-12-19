@@ -1,7 +1,7 @@
 let
-  # A toolset (toolsets/) is a function `{ pkgs }: { packages = [ … ]; python = ps: [ … ]; }`, `python` optional.
-  # Python libraries belong in `python`, not `packages`: every host and shell gets one python3 environment
-  # (programs.python), so all toolsets share the same Python version.
+  # A toolset (toolsets/) is a function `{ pkgs }: { packages = [ … ]; python = ps: [ … ]; }`, both optional.
+  # Python libraries belong in `python`, not `packages`: hosts (programs.python) and shells (mkToolsetShell)
+  # build a single python3 environment from them, so all toolsets share one Python version.
   # Unstable packages come from `pkgs.unstable` (overlay), so every toolset takes the same argument.
   importToolset =
     pkgs: path:
@@ -18,7 +18,11 @@ let
     if unknown != [ ] then
       throw "toolset ${toString path}: unknown attributes ${builtins.concatStringsSep ", " unknown}"
     else
-      { python = _: [ ]; } // toolset;
+      {
+        packages = [ ];
+        python = _: [ ];
+      }
+      // toolset;
 
   importToolsets = pkgs: toolsets: map (importToolset pkgs) toolsets;
 
