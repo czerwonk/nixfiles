@@ -55,6 +55,7 @@ in
       terminal = mkDefault "screen-256color";
       keyMode = "vi";
       escapeTime = 1;
+      focusEvents = true;
       baseIndex = 1;
       clock24 = true;
       historyLimit = 10000;

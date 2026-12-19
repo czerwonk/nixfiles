@@ -85,6 +85,7 @@ with lib;
         shfmt
         stylua
         terraform-ls
+        vscode-langservers-extracted
         yaml-language-server
       ];
     };
