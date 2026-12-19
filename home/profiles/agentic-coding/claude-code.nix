@@ -88,7 +88,13 @@ let
     # /tmp and $XDG_RUNTIME_DIR are private (host sockets like X11 or systemd --user would allow
     # escaping). Order matters: later binds override earlier ones, so the workdir (possibly inside
     # ~/Projects) comes after the read-only paths and the git read-only paths come last.
-    exec ${lib.getExe pkgs.bubblewrap} --ro-bind /usr /usr \
+    # A private PID namespace hides host processes (their cmdline/environ in /proc); secrets
+    # exported by sops-unlock (load-env-age) or a Bitwarden session are dropped from the env.
+    exec ${lib.getExe pkgs.bubblewrap} --unshare-pid \
+                                  --die-with-parent \
+                                  --unsetenv SOPS_AGE_KEY \
+                                  --unsetenv BW_SESSION \
+                                  --ro-bind /usr /usr \
                                   --ro-bind /nix /nix \
                                   --ro-bind /bin /bin \
                                   --ro-bind /etc /etc \
