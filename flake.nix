@@ -48,6 +48,7 @@
       systemLib = import ./lib/system.nix {
         inherit inputs;
       };
+      util = import ./lib/util.nix;
 
       system = "x86_64-linux";
       pkgs = import inputs.nixpkgs {
@@ -55,6 +56,8 @@
         config = {
           allowUnfree = true;
         };
+        # same `pkgs.unstable` as the NixOS overlay provides, so toolsets get one consistent argument
+        overlays = [ (final: prev: { unstable = pkgs-unstable; }) ];
       };
 
       pkgs-unstable = import inputs.nixpkgs-unstable {
@@ -202,21 +205,22 @@
       };
 
       devShells.${system} = {
-        debug = import ./shell/debug/shell.nix { inherit pkgs; };
-        gstreamer = import ./shell/gstreamer/shell.nix { inherit pkgs; };
-        java = import ./shell/java/shell.nix { inherit pkgs; };
-        llm-convert = import ./shell/llm-convert/shell.nix { inherit pkgs; };
-        pdf-merge = import ./shell/pdf-merge/shell.nix { inherit pkgs; };
-        pentest-purple = import ./shell/pentest/purple/shell.nix {
-          inherit pkgs;
-          pkgs-unstable = pkgs-unstable;
+        debug = util.mkToolsetShell pkgs [ ./toolsets/debug.nix ];
+        gstreamer = pkgs.mkShell {
+          buildInputs = util.importToolsets pkgs [ ./toolsets/gstreamer.nix ];
         };
-        pentest-red = import ./shell/pentest/red/shell.nix {
-          inherit pkgs;
-          pkgs-unstable = pkgs-unstable;
-        };
-        performance-disk = import ./shell/performance/disk/shell.nix { inherit pkgs; };
-        php = import ./shell/php/shell.nix { inherit pkgs; };
+        java = util.mkToolsetShell pkgs [ ./toolsets/java.nix ];
+        llm-convert = util.mkToolsetShell pkgs [ ./toolsets/llm-convert.nix ];
+        pdf-merge = util.mkToolsetShell pkgs [ ./toolsets/pdf-merge.nix ];
+        pentest-purple = util.mkToolsetShell pkgs [
+          ./toolsets/pentest/red.nix
+          ./toolsets/pentest/blue.nix
+        ];
+        pentest-red = util.mkToolsetShell pkgs [ ./toolsets/pentest/red.nix ];
+        performance-disk = util.mkToolsetShell pkgs [ ./toolsets/performance/disk.nix ];
+        photo = util.mkToolsetShell pkgs [ ./toolsets/photo ];
+        photo-recovery = util.mkToolsetShell pkgs [ ./toolsets/photo/recovery.nix ];
+        php = util.mkToolsetShell pkgs [ ./toolsets/php.nix ];
       };
     };
 }
