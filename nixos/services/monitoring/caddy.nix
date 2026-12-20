@@ -11,6 +11,9 @@ in
     services.caddy.virtualHosts."prometheus.routing.rocks".extraConfig = ''
       import private
 
+      # remote write is only accepted from local agents
+      respond /api/v1/write* 403
+
       reverse_proxy * 127.0.0.1:${toString config.services.prometheus.port}
 
       encode gzip

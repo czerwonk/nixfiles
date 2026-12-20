@@ -13,7 +13,6 @@ in
       listenAddress = "127.0.0.1";
       extraFlags = [
         "--web.enable-remote-write-receiver"
-        "--web.enable-lifecycle"
         "--storage.tsdb.retention.time=30d"
         "--storage.tsdb.retention.size=100GB"
       ];
