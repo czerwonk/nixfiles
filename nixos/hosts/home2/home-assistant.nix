@@ -52,7 +52,7 @@
     ];
   };
 
-  networking.firewall.allowedTCPPorts = [ 1883 ];
+  networking.firewall.interfaces.iot.allowedTCPPorts = [ 1883 ];
 
   services.caddy.virtualHosts."home.routing.rocks".extraConfig = ''
     import private

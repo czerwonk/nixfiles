@@ -1,12 +1,32 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
+let
+  logDir = config.services.caddy.logDir;
+
+in
 {
-  networking.firewall.allowedTCPPorts = [
+  # Same access log files as the NixOS default, but group-readable for log processors
+  options.services.caddy.virtualHosts = lib.mkOption {
+    type = lib.types.attrsOf (
+      lib.types.submodule (
+        { config, ... }:
+        {
+          logFormat = lib.mkDefault ''
+            output file ${logDir}/access-${lib.replaceStrings [ "/" " " ] [ "_" "_" ] config.hostName}.log {
+              mode 0640
+            }
+          '';
+        }
+      )
+    );
+  };
+
+  config.networking.firewall.allowedTCPPorts = [
     80
     443
   ];
 
-  services.caddy = {
+  config.services.caddy = {
     enable = true;
     adapter = "caddyfile";
     # Caddy defaults to P-256 keys for ACME certificates
