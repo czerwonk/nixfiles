@@ -22,17 +22,10 @@ in
         type = types.path;
         description = "Environment file for the PostgreSQL container with POSTGRES_PASSWORD, read at container start";
       };
-
-      slidingSyncEnvironmentFile = mkOption {
-        type = types.path;
-        description = "Environment file for the sliding sync proxy with SYNCV3_DB (\"user=synapse dbname=syncv3 sslmode=disable host=matrix-db password='...'\") and SYNCV3_SECRET, read at container start";
-      };
     };
   };
 
   config = mkIf cfg.enable {
-    networking.firewall.allowedTCPPorts = [ 8448 ];
-
     systemd.services.podman-create-matrix-net = {
       serviceConfig = {
         Type = "oneshot";
@@ -106,29 +99,6 @@ in
           "matrix_db_data:/var/lib/postgresql/data"
         ];
       };
-
-      matrix-sliding-sync = {
-        image = "ghcr.io/matrix-org/sliding-sync";
-
-        autoStart = true;
-        extraOptions = [
-          "--network=matrix"
-        ];
-        user = "991:991";
-
-        environment = {
-          SYNCV3_SERVER = "https://matrix.routing.rocks";
-        };
-        environmentFiles = [ cfg.slidingSyncEnvironmentFile ];
-
-        dependsOn = [
-          "matrix-synapse"
-        ];
-
-        ports = [
-          "127.0.0.1:8009:8008"
-        ];
-      };
     };
 
     systemd.timers = {
@@ -194,8 +164,7 @@ in
         import matrix-well-known-header
         respond `{
           "m.homeserver": {"base_url": "https://matrix.routing.rocks"},
-          "m.identity_server": {"base_url": "https://vector.im"},
-          "org.matrix.msc3575.proxy": {"url": "https://syncv3.matrix.routing.rocks"}
+          "m.identity_server": {"base_url": "https://vector.im"}
         }`
       }
     '';
@@ -214,14 +183,6 @@ in
         X-Robots-Tag none
         -server
       }
-    '';
-
-    services.caddy.virtualHosts."syncv3.matrix.routing.rocks".extraConfig = ''
-      reverse_proxy http://127.0.0.1:8009
-    '';
-
-    services.caddy.virtualHosts."routing.rocks:8448".extraConfig = ''
-      reverse_proxy http://127.0.0.1:8008
     '';
 
     services.restic.backups.matrix = {
