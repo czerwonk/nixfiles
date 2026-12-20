@@ -10,15 +10,12 @@ in
   config = mkIf (cfg.enable && config.services.caddy.enable) {
     services.crowdsec.hub.collections = [ "crowdsecurity/caddy" ];
 
+    services.crowdsec.extraGroups = [ config.services.caddy.group ];
+
     services.crowdsec.settings.acquisitions = [
       {
-        journalctl_filter = [
-          "_SYSTEMD_UNIT=caddy.service"
-        ];
-        labels = {
-          type = "syslog";
-        };
-        source = "journalctl";
+        filenames = [ "${config.services.caddy.logDir}/access-*.log" ];
+        labels.type = "caddy";
       }
     ];
   };
