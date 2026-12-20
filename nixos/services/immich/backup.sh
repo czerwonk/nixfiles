@@ -1,4 +1,5 @@
 set -eo pipefail
+umask 077
 
 BACKUP_DIR_BASE="/mnt/backup/immich"
 BACKUP_DIR="$BACKUP_DIR_BASE/$(date +%Y-%m-%d)"

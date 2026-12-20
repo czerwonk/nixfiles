@@ -1,4 +1,5 @@
 set -eo pipefail
+umask 077
 
 BACKUP_DIR="/data/backup/mastodon"
 
