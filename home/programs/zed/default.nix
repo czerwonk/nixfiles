@@ -95,6 +95,9 @@ let
     # allow home-manager / nix user profile bins
     whitelist ~/.nix-profile
 
+    # virtual input devices can type into windows outside the sandbox
+    blacklist /dev/uinput
+
     # allow ssh and gpg-agent; read-only because the agent outside the sandbox loads its config
     # (e.g. pinentry-program) from here
     whitelist ~/.gnupg
