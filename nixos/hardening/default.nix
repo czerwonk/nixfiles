@@ -1,5 +1,4 @@
 {
-  pkgs,
   config,
   lib,
   ...
@@ -19,8 +18,6 @@
 
   nix.settings.allowed-users = [ "@users" ];
   nix.settings.sandbox = lib.mkDefault true;
-
-  boot.kernelPackages = lib.mkOverride 500 pkgs.linuxKernel.kernels.linux_6_12_hardened;
 
   security.protectKernelImage = true;
   security.forcePageTableIsolation = true;

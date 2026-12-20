@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -14,7 +14,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.blacklistedKernelModules = lib.mkForce [ "firewire-core" ];
+  my.hardening.allowUsbStorage = true;
 
   networking = {
     hostName = "home2";

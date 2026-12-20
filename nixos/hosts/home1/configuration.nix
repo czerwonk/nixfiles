@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 
 {
   imports = [
@@ -16,7 +16,7 @@
   boot.zfs.requestEncryptionCredentials = [ "zroot" ];
   boot.zfs.extraPools = [ "zext" ];
 
-  boot.blacklistedKernelModules = lib.mkForce [ "firewire-core" ];
+  my.hardening.allowUsbStorage = true;
 
   networking = {
     hostName = "home1";
