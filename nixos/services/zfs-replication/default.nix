@@ -47,9 +47,9 @@ in
       templates.replica = {
         autosnap = false;
         autoprune = true;
-        hourly = mkDefault 48;
-        daily = mkDefault 30;
-        monthly = mkDefault 12;
+        hourly = mkDefault 24;
+        daily = mkDefault 7;
+        monthly = mkDefault 1;
       };
       datasets = listToAttrs (
         map (
