@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.ripe-atlas;
-  image = "jamesits/ripe-atlas@sha256:841459abe5aac56833e94832b2460423b5b9532b6420df73bfec54dd3303643b";
+  image = "docker.io/jamesits/ripe-atlas@sha256:841459abe5aac56833e94832b2460423b5b9532b6420df73bfec54dd3303643b";
   regservers = pkgs.writeScriptBin "reg_servers.sh" ''
     REG_1_HOST=2001:67c:2e8:11::c100:13f6
     REG_2_HOST=2001:67c:2e8:11::c100:13f7

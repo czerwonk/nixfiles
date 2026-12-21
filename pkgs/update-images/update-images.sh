@@ -127,6 +127,15 @@ while IFS= read -r -d '' file; do
         continue
       fi
 
+      # podman only resolves short names via registries.conf aliases
+      registry="${ref%%/*}"
+      if [[ "$ref" != */* || ("$registry" != *.* && "$registry" != *:* && "$registry" != localhost) ]]; then
+        echo "$file: $ref has no registry, skipped (use e.g. docker.io/$ref)" >&2
+        failed=1
+        printf '%s\n' "$line" >>"$out"
+        continue
+      fi
+
       if ! tags="$(timeout 60 crane ls "$repo" 2>/dev/null)"; then
         echo "$file: listing the tags of $repo failed, only the digest is checked" >&2
         tags=""

@@ -10,7 +10,7 @@ with lib;
 let
   cfg = config.my.services.hakanai;
   hakanaiImage = "ghcr.io/czerwonk/hakanai:v3.1.3@sha256:2942325ea380c66e220eee35270d7997a471b1d744114b1a7d9155b2fef6fd2e";
-  valkeyImage = "valkey/valkey:alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a";
+  valkeyImage = "docker.io/valkey/valkey:alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a";
 
 in
 {
