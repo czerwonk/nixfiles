@@ -10,9 +10,9 @@ with lib;
 let
   cfg = config.my.services.mastodon;
   postgresImage = "postgres:14-alpine@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20";
-  redisImage = "redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe";
-  mastodonImage = "ghcr.io/mastodon/mastodon:v5.0.2@sha256:561a603c70c39cd7f1d71245a581535cb3fee423c48b4e75b790f8e925b2ab4d";
-  streamingImage = "ghcr.io/mastodon/mastodon-streaming:v5.0.2@sha256:5e682ce47aac398a6b8fcd4f9f309a3930efe9ae4b4277a8828e8edc7422ba3f";
+  redisImage = "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2";
+  mastodonImage = "ghcr.io/mastodon/mastodon:v5.0.4@sha256:43636fa58e4a441c44ad99aa2366de73f970b01517c69f1a32f8664d9067b526";
+  streamingImage = "ghcr.io/mastodon/mastodon-streaming:v5.0.4@sha256:575efd94b36bfd615a3542ee2b61bb3b1355b8e5ed65224410027a1fb4763d52";
   elasticsearchImage = "docker.elastic.co/elasticsearch/elasticsearch:8.16.1@sha256:500b04e9282aeffd083fb8f917ee2c309c99f76c095c79681bd77ab37d6886e6";
   backup = pkgs.writeShellScriptBin "mastodon-db-backup" (builtins.readFile ./db-backup.sh);
   cleanup = pkgs.writeShellScriptBin "mastodon-cleanup" (builtins.readFile ./cleanup.sh);

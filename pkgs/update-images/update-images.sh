@@ -35,14 +35,13 @@ image_re='^([[:space:]]*([[:alnum:]_."-]+\.)?[[:alnum:]_]*[iI]mage[[:space:]]*=[
 tag_re='^([^0-9]*)([0-9]+(\.[0-9]+)*)(.*)$'
 failed=0
 
-# Prints the newest of the tags on stdin that has the same prefix, number of version parts and
-# suffix as tag $1 (and with $2 = same-major the same major version); prints $1 if none is newer
-# or $1 has no version (latest, alpine).
-newest_tag() {
+# Prints the tags on stdin that are newer than tag $1 and have the same prefix, number of version
+# parts and suffix (and with $2 = same-major the same major version), newest first. Prints nothing
+# if $1 has no version (latest, alpine).
+newer_tags() {
   local tag="$1" scope="$2" prefix version suffix parts candidate current_major candidate_major
   if ! [[ "$tag" =~ $tag_re ]]; then
     cat >/dev/null
-    echo "$tag"
     return
   fi
   prefix="${BASH_REMATCH[1]}"
@@ -67,7 +66,40 @@ newest_tag() {
       fi
       echo "$candidate"
     done
-  } | sort -V | tail -n 1
+  } | sort -uV | awk -v tag="$tag" 'newer; $0 == tag { newer = 1 }' | tac
+}
+
+# Prints the build time of image $1 in seconds since the epoch, nothing if unknown.
+created() {
+  local created
+  created="$(crane config "$1" 2>/dev/null | jq -r '.created // empty')" || return 0
+  [[ -n "$created" ]] && date -d "$created" +%s 2>/dev/null || true
+}
+
+# Prints the first tag on stdin whose image is not older than the image of tag $2 in repo $1, so
+# stray tags with a higher version but an old build are skipped; prints $2 if there is none.
+first_not_older() {
+  local repo="$1" tag="$2" candidate current candidate_created
+  current="$(created "$repo:$tag")"
+  while IFS= read -r candidate; do
+    candidate_created="$(created "$repo:$candidate")"
+    if [[ -z "$current" || -z "$candidate_created" ]] || ((candidate_created >= current)); then
+      echo "$candidate"
+      return
+    fi
+  done
+  echo "$tag"
+}
+
+# Prints the newest usable tag after tag $2 in repo $1 from the tags on stdin, see newer_tags for $3.
+newest_tag() {
+  local repo="$1" tag="$2" scope="$3" newer
+  newer="$(newer_tags "$tag" "$scope")"
+  if [[ -z "$newer" ]]; then
+    echo "$tag"
+  else
+    first_not_older "$repo" "$tag" <<<"$newer"
+  fi
 }
 
 while IFS= read -r -d '' file; do
@@ -99,8 +131,8 @@ while IFS= read -r -d '' file; do
         echo "$file: listing the tags of $repo failed, only the digest is checked" >&2
         tags=""
       fi
-      newest_minor="$(newest_tag "$tag" same-major <<<"$tags")"
-      newest_major="$(newest_tag "$tag" any <<<"$tags")"
+      newest_minor="$(newest_tag "$repo" "$tag" same-major <<<"$tags")"
+      newest_major="$(newest_tag "$repo" "$tag" any <<<"$tags")"
       target="$tag"
       if $check; then
         [[ "$newest_minor" == "$tag" ]] || echo "update   $repo: $tag -> $newest_minor"
