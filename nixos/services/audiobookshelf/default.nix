@@ -8,7 +8,7 @@ with lib;
 
 let
   cfg = config.my.services.audiobookshelf;
-  version = "2.37.1";
+  image = "ghcr.io/advplyr/audiobookshelf:2.39.0@sha256:2a75a62a6f03133ec03a9464f925269fb97c9ccc2d044a469641d79297cf10ed";
 
 in
 {
@@ -27,7 +27,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       audiobookshelf = {
-        image = "ghcr.io/advplyr/audiobookshelf:${version}";
+        inherit image;
 
         autoStart = true;
         user = "1000";

@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.bentopdf;
-  version = "v2.8.8";
+  image = "ghcr.io/alam00000/bentopdf-simple:v2.8.12@sha256:f96da8c4a347880b891d66aa2ebfa6b63f76277dafcfcdfa40c8e6b92c59ef44";
 
 in
 {
@@ -28,7 +28,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       bentopdf = {
-        image = "ghcr.io/alam00000/bentopdf-simple:${version}";
+        inherit image;
 
         autoStart = true;
         user = "101:101";

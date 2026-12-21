@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.calibre-web;
-  version = "0.6.27";
+  image = "lscr.io/linuxserver/calibre-web:0.6.28@sha256:280408b88e21b7ea835ab8b2840ac042fe82b22dfa06623439dafe1c88ead430";
   environment = {
     PUID = "1000";
     PGID = "1000";
@@ -46,7 +46,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       calibre-web-books = {
-        image = "lscr.io/linuxserver/calibre-web:${version}";
+        inherit image;
 
         autoStart = true;
 
@@ -61,7 +61,7 @@ in
       };
 
       calibre-web-manga = {
-        image = "lscr.io/linuxserver/calibre-web:${version}";
+        inherit image;
 
         autoStart = true;
 
@@ -76,7 +76,7 @@ in
       };
 
       calibre-web-comics = {
-        image = "lscr.io/linuxserver/calibre-web:${version}";
+        inherit image;
 
         autoStart = true;
 

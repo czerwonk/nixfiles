@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.freshrss;
-  version = "1.30.4";
+  image = "lscr.io/linuxserver/freshrss:1.31.0@sha256:d087cc5d1742572c17fefd144da10d95319b66474f546ceb819bd642c5ec7b75";
 
 in
 {
@@ -22,7 +22,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       freshrss = {
-        image = "lscr.io/linuxserver/freshrss:${version}";
+        inherit image;
 
         autoStart = true;
 

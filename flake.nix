@@ -192,6 +192,11 @@
         };
       };
 
+      apps.${system}.update-images = {
+        type = "app";
+        program = pkgs.lib.getExe (import ./pkgs/update-images { inherit pkgs; });
+      };
+
       devShells.${system} = {
         debug = util.mkToolsetShell pkgs [ ./toolsets/debug.nix ];
         gstreamer = pkgs.mkShell {

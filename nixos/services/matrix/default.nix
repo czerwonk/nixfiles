@@ -9,7 +9,8 @@ with lib;
 
 let
   cfg = config.my.services.matrix;
-  version = "v1.166.0";
+  synapseImage = "matrixdotorg/synapse:v1.166.0@sha256:2cdc84f1de4687af89e4b7b1fe7b5f93e0ee7913243b63f79b05319cb6a8f525";
+  postgresImage = "postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93";
   backup = pkgs.writeShellScriptBin "matrix-db-backup" (builtins.readFile ./db-backup.sh);
 
 in
@@ -54,7 +55,7 @@ in
 
     virtualisation.oci-containers.containers = {
       matrix-synapse = {
-        image = "matrixdotorg/synapse:${version}";
+        image = synapseImage;
 
         autoStart = true;
         extraOptions = [
@@ -81,7 +82,7 @@ in
       };
 
       matrix-db = {
-        image = "postgres:16-alpine";
+        image = postgresImage;
 
         autoStart = true;
         extraOptions = [

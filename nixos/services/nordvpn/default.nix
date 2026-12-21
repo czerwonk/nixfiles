@@ -9,6 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.nordvpn;
+  image = "ghcr.io/bubuntux/nordvpn@sha256:ac521b5a8d1387780d812a0ed46dd23aa3ee5e47d6d9f9eace39213ea1f56509";
 
 in
 {
@@ -82,7 +83,7 @@ in
 
     virtualisation.oci-containers.containers = {
       nordvpn = {
-        image = "ghcr.io/bubuntux/nordvpn";
+        inherit image;
 
         autoStart = true;
         extraOptions = [

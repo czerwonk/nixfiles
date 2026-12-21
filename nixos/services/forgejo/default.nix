@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.forgejo;
-  version = "17.0.3-rootless";
+  image = "codeberg.org/forgejo/forgejo:17.0.4-rootless@sha256:c983feb402213102f5e07dc75df515722ec6f43dc4bef2416cee34d49a699cf7";
 
 in
 {
@@ -48,7 +48,7 @@ in
 
     virtualisation.oci-containers.containers = {
       forgejo = {
-        image = "codeberg.org/forgejo/forgejo:${version}";
+        inherit image;
 
         autoStart = true;
         extraOptions = [

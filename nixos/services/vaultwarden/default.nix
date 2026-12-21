@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.vaultwarden;
-  version = "1.37.5";
+  image = "vaultwarden/server:1.37.5-alpine@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191";
 
 in
 {
@@ -32,7 +32,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       vaultwarden = {
-        image = "vaultwarden/server:${version}-alpine";
+        inherit image;
 
         autoStart = true;
         user = "1000:1000";

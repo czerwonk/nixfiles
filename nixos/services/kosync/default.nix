@@ -9,6 +9,7 @@ with lib;
 
 let
   cfg = config.my.services.kosync;
+  image = "koreader/kosync:latest@sha256:bb3f13615365703315a43b9059f65e71e876440f867e23a42bf27f2fa18264e1";
 
 in
 {
@@ -21,7 +22,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       kosync = {
-        image = "koreader/kosync:latest";
+        inherit image;
 
         autoStart = true;
 

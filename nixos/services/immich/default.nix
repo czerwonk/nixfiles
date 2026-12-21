@@ -9,7 +9,10 @@ with lib;
 
 let
   cfg = config.my.services.immich;
-  version = "v3.3.5";
+  serverImage = "ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440";
+  machineLearningImage = "ghcr.io/immich-app/immich-machine-learning:v3.4.3@sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d";
+  valkeyImage = "docker.io/valkey/valkey:9@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91";
+  postgresImage = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23";
   backup = pkgs.writeShellScriptBin "immich-backup" (builtins.readFile ./backup.sh);
   databaseName = "immich";
   databaseUsername = "postgres";
@@ -75,7 +78,7 @@ in
 
     virtualisation.oci-containers.containers = {
       immich_server = {
-        image = "ghcr.io/immich-app/immich-server:${version}";
+        image = serverImage;
 
         autoStart = true;
         extraOptions = [
@@ -100,7 +103,7 @@ in
       };
 
       immich_machine_learning = {
-        image = "ghcr.io/immich-app/immich-machine-learning:${version}";
+        image = machineLearningImage;
 
         autoStart = true;
         extraOptions = [
@@ -118,7 +121,7 @@ in
       };
 
       immich_redis = {
-        image = "docker.io/valkey/valkey:9@sha256:4963247afc4cd33c7d3b2d2816b9f7f8eeebab148d29056c2ca4d7cbc966f2d9";
+        image = valkeyImage;
 
         autoStart = true;
         extraOptions = [
@@ -131,7 +134,7 @@ in
       };
 
       immich_postgres = {
-        image = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23";
+        image = postgresImage;
 
         autoStart = true;
         extraOptions = [

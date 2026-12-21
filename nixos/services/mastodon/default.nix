@@ -9,7 +9,11 @@ with lib;
 
 let
   cfg = config.my.services.mastodon;
-  version = "5.0.2";
+  postgresImage = "postgres:14-alpine@sha256:e7d9e6aac7fe3232f7661da103aebc0ce38b04105b46af5e9edd5ef6bc343f20";
+  redisImage = "redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe";
+  mastodonImage = "ghcr.io/mastodon/mastodon:v5.0.2@sha256:561a603c70c39cd7f1d71245a581535cb3fee423c48b4e75b790f8e925b2ab4d";
+  streamingImage = "ghcr.io/mastodon/mastodon-streaming:v5.0.2@sha256:5e682ce47aac398a6b8fcd4f9f309a3930efe9ae4b4277a8828e8edc7422ba3f";
+  elasticsearchImage = "docker.elastic.co/elasticsearch/elasticsearch:8.16.1@sha256:500b04e9282aeffd083fb8f917ee2c309c99f76c095c79681bd77ab37d6886e6";
   backup = pkgs.writeShellScriptBin "mastodon-db-backup" (builtins.readFile ./db-backup.sh);
   cleanup = pkgs.writeShellScriptBin "mastodon-cleanup" (builtins.readFile ./cleanup.sh);
   env = {
@@ -84,7 +88,7 @@ in
 
     virtualisation.oci-containers.containers = {
       mastodon-db = {
-        image = "postgres:14-alpine";
+        image = postgresImage;
 
         autoStart = true;
         extraOptions = [
@@ -102,7 +106,7 @@ in
       };
 
       mastodon-redis = {
-        image = "redis:7-alpine";
+        image = redisImage;
 
         autoStart = true;
         extraOptions = [
@@ -115,7 +119,7 @@ in
       };
 
       mastodon-web = {
-        image = "ghcr.io/mastodon/mastodon:v${version}";
+        image = mastodonImage;
         cmd = [
           "bundle"
           "exec"
@@ -148,7 +152,7 @@ in
       };
 
       mastodon-streaming = {
-        image = "ghcr.io/mastodon/mastodon-streaming:v${version}";
+        image = streamingImage;
         cmd = [
           "node"
           "./streaming/index.js"
@@ -169,7 +173,7 @@ in
       };
 
       mastodon-sidekiq = {
-        image = "ghcr.io/mastodon/mastodon:v${version}";
+        image = mastodonImage;
         cmd = [
           "bundle"
           "exec"
@@ -196,7 +200,7 @@ in
       };
 
       mastodon-es = {
-        image = "docker.elastic.co/elasticsearch/elasticsearch:8.16.1";
+        image = elasticsearchImage;
 
         autoStart = true;
         extraOptions = [

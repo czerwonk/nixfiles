@@ -9,7 +9,8 @@ with lib;
 
 let
   cfg = config.my.services.unifi;
-  version = "10.4.57";
+  unifiImage = "lscr.io/linuxserver/unifi-network-application:10.4.57@sha256:3b3780b99ab811ebedb4c83604e0f08b6e1ac2a4fb99bfa9893539dae8c650fa";
+  mongoImage = "docker.io/mongo:7.0.37@sha256:340c1c56fb10e95cf79ff547f8664b96bc6ead9909bc355238cbf865a9695a6f";
   mongoInitSh = pkgs.writeText "init-mongo.sh" ''
     #!/bin/bash
     if which mongosh > /dev/null 2>&1; then
@@ -90,7 +91,7 @@ in
 
     virtualisation.oci-containers.containers = {
       unifi-network-application = {
-        image = "lscr.io/linuxserver/unifi-network-application:${version}";
+        image = unifiImage;
 
         dependsOn = [
           "unifi-db"
@@ -128,7 +129,7 @@ in
       };
 
       unifi-db = {
-        image = "docker.io/mongo:7.0.37";
+        image = mongoImage;
 
         environment = {
           MONGO_INITDB_ROOT_USERNAME = "root";

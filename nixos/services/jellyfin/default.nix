@@ -4,7 +4,7 @@ with lib;
 
 let
   cfg = config.my.services.jellyfin;
-  version = "12.4";
+  image = "ghcr.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771";
 
 in
 {
@@ -29,7 +29,7 @@ in
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       jellyfin = {
-        image = "ghcr.io/jellyfin/jellyfin:${version}";
+        inherit image;
 
         autoStart = true;
         user = "1000:1000";

@@ -11,6 +11,11 @@ let
   nextcloudDomain = "nextcloud.routing.rocks";
   timezone = "Europe/Berlin";
   cfg = config.my.services.nextcloud;
+  apacheImage = "nextcloud/aio-apache@sha256:fc92390022a0dab1d7dfdc1082847d4d40d24549b9c367c2981aa20b2037f53c";
+  databaseImage = "nextcloud/aio-postgresql@sha256:d11db373e0e5113a8fd5ebbb8d3e763fe37d76de4acd0858af42802b8cfdc456";
+  nextcloudImage = "nextcloud/aio-nextcloud@sha256:45dbe206e1cbf3ca580ba5e0f86da23b64cfe677561b3c3ed4233443f764ec62";
+  redisImage = "nextcloud/aio-redis@sha256:3d39c281c376487b3a7367ba8aa5e6b58a4084d9449d5f779e0bde8419654db5";
+  notifyPushImage = "nextcloud/aio-notify-push@sha256:915a8287085332a22ef3066705dfe98f842bd410fcac3d6dd368b6d57c81742a";
 
 in
 {
@@ -75,7 +80,7 @@ in
 
     virtualisation.oci-containers.containers = {
       nextcloud-aio-apache = {
-        image = "nextcloud/aio-apache";
+        image = apacheImage;
 
         autoStart = true;
         extraOptions = [
@@ -111,7 +116,7 @@ in
       };
 
       nextcloud-aio-database = {
-        image = "nextcloud/aio-postgresql";
+        image = databaseImage;
 
         autoStart = true;
         extraOptions = [
@@ -137,7 +142,7 @@ in
       };
 
       nextcloud-aio-nextcloud = {
-        image = "nextcloud/aio-nextcloud";
+        image = nextcloudImage;
 
         autoStart = true;
         extraOptions = [
@@ -187,7 +192,7 @@ in
       };
 
       nextcloud-aio-redis = {
-        image = "nextcloud/aio-redis";
+        image = redisImage;
 
         autoStart = true;
         extraOptions = [
@@ -207,7 +212,7 @@ in
       };
 
       nextcloud-aio-notify-push = {
-        image = "nextcloud/aio-notify-push";
+        image = notifyPushImage;
 
         autoStart = true;
         extraOptions = [
