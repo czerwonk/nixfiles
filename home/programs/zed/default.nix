@@ -105,8 +105,11 @@ let
     whitelist ~/.ssh/config
     env SSH_AUTH_SOCK=/run/user/1000/gnupg/S.gpg-agent.ssh
 
-    # allow podman (remote mode against a rootless user without access to $HOME)
-    whitelist ~/.docker
+    # allow podman (remote mode against a rootless user without access to $HOME); the docker
+    # config is a copy without credential helpers, see the wrapper below
+    whitelist ''${RUNUSER}/zed-docker
+    read-only ''${RUNUSER}/zed-docker
+    env DOCKER_CONFIG=/run/user/1000/zed-docker
     env CONTAINER_HOST=unix:///run/claude-podman/podman.sock
 
     # allow shell and history
@@ -152,6 +155,14 @@ let
 
       cat << 'EOF' > $out/bin/zeditor
       #!/bin/sh
+      # Credential helpers (e.g. gcloud) need host state the sandbox hides, and a failing helper
+      # breaks every pull or build, not only those of its registry. Static logins stay; the copy
+      # lives on the runtime tmpfs and is refreshed on every start.
+      if [ -f "$HOME/.docker/config.json" ]; then
+        docker_dir="/run/user/$(id -u)/zed-docker"
+        mkdir -p -m 700 "$docker_dir"
+        (umask 077 && ${lib.getExe pkgs.jq} 'del(.credHelpers, .credsStore)' "$HOME/.docker/config.json" > "$docker_dir/config.json.tmp" && mv "$docker_dir/config.json.tmp" "$docker_dir/config.json")
+      fi
       exec /run/wrappers/bin/firejail --profile=${zedProfile} --env=WAYLAND_DISPLAY="$WAYLAND_DISPLAY" ${pkgs.zed-editor}/bin/zeditor "$@"
       EOF
 
