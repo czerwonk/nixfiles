@@ -30,8 +30,7 @@ let
     # read-only, so no executables can be planted
     ".cargo/bin"
     "go/bin"
-    # registry logins stay usable on purpose
-    ".docker/config.json"
+    # registry logins stay usable on purpose (~/.docker/config.json is bound filtered, see below)
     ".npmrc"
     ".cargo/credentials.toml"
   ];
@@ -100,6 +99,14 @@ let
           ;;
       esac
       extra+=(--bind "${podmanSocket}" "${podmanSocket}" --setenv CONTAINER_HOST "unix://${podmanSocket}")
+    fi
+
+    # Credential helpers (e.g. gcloud) need host state the sandbox hides, and a failing helper
+    # breaks every pull or build, not only those of its registry. Static logins stay; the filtered
+    # copy is passed through a pipe, so it never lands on disk.
+    if [ -f "$HOME/.docker/config.json" ]; then
+      exec 3< <(${lib.getExe pkgs.jq} 'del(.credHelpers, .credsStore)' "$HOME/.docker/config.json")
+      extra+=(--ro-bind-data 3 "$HOME/.docker/config.json")
     fi
 
     # The Wayland socket enables pasting images (Claude Code reads them via wl-paste). Accepted
