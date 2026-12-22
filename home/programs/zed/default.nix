@@ -121,8 +121,6 @@ let
     read-write ~/.atuin
     whitelist ~/.local/share/atuin
     read-write ~/.local/share/atuin
-    # atuin's sync key
-    blacklist ~/.local/share/atuin/key
 
     # allow rust/cargo; bin directories stay read-only (after read-write, order matters), so no
     # executables can be planted in PATH
