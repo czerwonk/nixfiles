@@ -10,7 +10,7 @@ with lib;
 let
   cfg = config.my.services.unifi;
   unifiImage = "lscr.io/linuxserver/unifi-network-application:10.6.109@sha256:6894641535ce0f052802fa9090789601148f1854fc9a147d88fd7018960f1fc2";
-  mongoImage = "docker.io/mongo:7.0.37@sha256:340c1c56fb10e95cf79ff547f8664b96bc6ead9909bc355238cbf865a9695a6f";
+  mongoImage = "docker.io/mongo:7.0.50@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208";
   mongoInitSh = pkgs.writeText "init-mongo.sh" ''
     #!/bin/bash
     if which mongosh > /dev/null 2>&1; then

@@ -9,8 +9,8 @@ with lib;
 
 let
   cfg = config.my.services.hakanai;
-  hakanaiImage = "ghcr.io/czerwonk/hakanai:v3.1.3@sha256:2942325ea380c66e220eee35270d7997a471b1d744114b1a7d9155b2fef6fd2e";
-  valkeyImage = "docker.io/valkey/valkey:alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a";
+  hakanaiImage = "ghcr.io/czerwonk/hakanai:v3.1.4@sha256:60d283ec0f990c7194deed1e76727e17d95bc7c3e798e63fe04b643c7b3b15d3";
+  valkeyImage = "docker.io/valkey/valkey:alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c";
 
 in
 {
