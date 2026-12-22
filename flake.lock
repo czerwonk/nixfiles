@@ -27,16 +27,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796653918,
-        "narHash": "sha256-Q4IihpW58+qPP8z5ZQKO7aLzOY+31uB8vW+pUwzKOnY=",
+        "lastModified": 1797935897,
+        "narHash": "sha256-9f2sTVKGgAz2mhsOfnW7BgV6hPZc1khOoFXz1ri8xNQ=",
         "owner": "czerwonk",
         "repo": "hakanai",
-        "rev": "12c1747764dddd609cac18dafb4d90538b3e6c0e",
+        "rev": "3f320691194cad5cbe4ce0881bbd0051b7109c9e",
         "type": "github"
       },
       "original": {
         "owner": "czerwonk",
-        "ref": "v3.1.3",
+        "ref": "v3.1.4",
         "repo": "hakanai",
         "type": "github"
       }
