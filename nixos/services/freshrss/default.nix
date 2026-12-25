@@ -8,7 +8,7 @@ with lib;
 
 let
   cfg = config.my.services.freshrss;
-  image = "lscr.io/linuxserver/freshrss:1.31.0@sha256:d087cc5d1742572c17fefd144da10d95319b66474f546ceb819bd642c5ec7b75";
+  image = "lscr.io/linuxserver/freshrss:1.31.1@sha256:1ee400f50744decc9db26baabd3e0be73a4679516cd531afc14396583402408c";
 
 in
 {
