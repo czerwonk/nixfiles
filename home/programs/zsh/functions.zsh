@@ -71,8 +71,11 @@ ssh() {
   if (( ${#name} > 20 )); then
     name=$(print -r -- "$host" | cut -d '.' -f 1-3)
   fi
+  # marks remote windows (nerd font: nf-md-ssh)
+  name="󰒍 $name"
 
-  old_name=$(tmux display-message -p -t "$TMUX_PANE" '#{window_name}')
+  # -u: without a UTF-8 locale tmux would replace the icon with _
+  old_name=$(tmux -u display-message -p -t "$TMUX_PANE" '#{window_name}')
   old_auto=$(tmux display-message -p -t "$TMUX_PANE" '#{automatic-rename}')
   _tmux_rename_window "$name"
 
@@ -81,7 +84,7 @@ ssh() {
     command ssh "$@"
   } always {
     # keep the name if the window was renamed in the meantime
-    if [[ "$(tmux display-message -p -t "$TMUX_PANE" '#{window_name}')" = "$name" ]]; then
+    if [[ "$(tmux -u display-message -p -t "$TMUX_PANE" '#{window_name}')" = "$name" ]]; then
       _tmux_rename_window "$old_name"
       # rename-window turns automatic-rename off for the window
       [[ "$old_auto" = "1" ]] && tmux set-option -w -t "$TMUX_PANE" automatic-rename on
