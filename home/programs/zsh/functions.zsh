@@ -22,16 +22,69 @@ zshaddhistory() {
   fi
 }
 
+# prints the host from ssh arguments, nothing if there is none
+_ssh_host() {
+  emulate -L zsh
+  setopt extended_glob
+
+  while [[ "$1" == -* ]]; do
+    if [[ "$1" == "--" ]]; then
+      shift
+      break
+    fi
+    # options which take their value from the next argument (e.g. -p 22, -vp 22)
+    [[ "$1" == -[46AaCfGgKkMNnqsTtVvXxYy]#[BbcDEeFIiJLlmOoPpQRSWw] ]] && shift
+    (( $# )) && shift
+  done
+
+  local host="$1"
+  if [[ "$host" == ssh://* ]]; then
+    host="${${host#ssh://}%%/*}"
+    host="${host%:<->}"
+  fi
+  print -r -- "${host##*@}"
+}
+
+# renames the window of the current pane, taking the name literally: tmux would
+# expand formats like #{...} or #(command) and drop a trailing semicolon
+_tmux_rename_window() {
+  local name="${1//\#/##}"
+  [[ "$name" == *";" ]] && name="${name%;}\\;"
+  tmux rename-window -t "$TMUX_PANE" -- "$name"
+}
+
 # tmux
 ssh() {
-  if [ "$(ps -p $(ps -p $$ -o ppid=) -o comm= | cut -c 1-4)" = "tmux" ]; then
-    host=$(echo $* | egrep -o '[0-9a-z.\-]+\.([0-9a-z.]+)*' | head -n 1)
-    if [ "$host" != "" ]; then
-      tmux rename-window $(echo $host | cut -d '.' -f 1-3)
-    fi
-    command ssh "$@"
-    tmux set-window-option automatic-rename "on" 1>/dev/null
-  else
-    command ssh "$@"
+  local host name old_name old_auto
+
+  if [[ -n "$TMUX_PANE" && "$(ps -p $(ps -p $$ -o ppid=) -o comm= | cut -c 1-4)" = "tmux" ]]; then
+    host=$(_ssh_host "$@")
   fi
+
+  if [[ -z "$host" ]]; then
+    command ssh "$@"
+    return
+  fi
+
+  name="$host"
+  # only shorten long names, IPv4 addresses (max. 15 characters) stay complete
+  if (( ${#name} > 20 )); then
+    name=$(print -r -- "$host" | cut -d '.' -f 1-3)
+  fi
+
+  old_name=$(tmux display-message -p -t "$TMUX_PANE" '#{window_name}')
+  old_auto=$(tmux display-message -p -t "$TMUX_PANE" '#{automatic-rename}')
+  _tmux_rename_window "$name"
+
+  # always: also restore the name when ssh is aborted with Ctrl-C
+  {
+    command ssh "$@"
+  } always {
+    # keep the name if the window was renamed in the meantime
+    if [[ "$(tmux display-message -p -t "$TMUX_PANE" '#{window_name}')" = "$name" ]]; then
+      _tmux_rename_window "$old_name"
+      # rename-window turns automatic-rename off for the window
+      [[ "$old_auto" = "1" ]] && tmux set-option -w -t "$TMUX_PANE" automatic-rename on
+    fi
+  }
 }
