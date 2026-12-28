@@ -22,6 +22,7 @@
       termshark
       terrascan
       testssl
+      vault
       vegeta
     ];
   };
