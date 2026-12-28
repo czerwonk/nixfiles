@@ -32,6 +32,7 @@
       # highlighting
       ${builtins.readFile ./highlight.zsh}
 
+      ${builtins.readFile ../tmux/functions.sh}
       ${builtins.readFile ./functions.zsh}
 
       if [ $commands[kubectl] ]; then source <(kubectl completion zsh); fi
