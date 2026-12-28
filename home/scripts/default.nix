@@ -22,7 +22,19 @@ let
       exit 0
     fi
 
-    name=" nvim"
+    label="nvim"
+    if [[ $# -eq 1 && -d "$1" ]]; then
+      dir=$(CDPATH= cd -- "$1" && pwd)
+      case "$dir" in
+        "$HOME") label="~" ;;
+        /) label="/" ;;
+        *) label="''${dir##*/}" ;;
+      esac
+      if (( ''${#label} > 20 )); then
+        label="''${label:0:19}…"
+      fi
+    fi
+    name=" $label"
     window_state=$(_tmux_window_state)
     _tmux_rename_window "$name"
     tmux set-option -p -t "$TMUX_PANE" @nvim_tmux 1
