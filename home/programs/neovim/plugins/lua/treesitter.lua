@@ -7,8 +7,11 @@ vim.api.nvim_create_autocmd('FileType', {
 
 vim.api.nvim_create_autocmd('FileType', {
   pattern = '*',
-  callback = function()
-    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  callback = function(ev)
+    local lang = vim.treesitter.language.get_lang(ev.match)
+    if lang and vim.treesitter.language.add(lang) and vim.treesitter.query.get(lang, 'indents') then
+      vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
   end,
 })
 

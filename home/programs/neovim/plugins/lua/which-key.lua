@@ -11,13 +11,5 @@ wk.setup {
     { "<leader>q", group = "Quickfix" },
     { "<leader>r", group = "Refactoring" },
     { "<leader>x", group = "Diagnostics" },
-    {
-      "<leader>w",
-      group = "windows",
-      proxy = "<c-w>",
-      expand = function()
-        return require("which-key.extras").expand.win()
-      end,
-    },
   }
 }

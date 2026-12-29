@@ -18,3 +18,8 @@ vim.keymap.set("n", "<leader>cb", ":diffget BASE<CR>", { desc = "Get BASE change
 
 vim.keymap.set('v', 'u', '<nop>', { desc = 'Disabled to prevent accidental lowercase, use gu instead' })
 vim.keymap.set('v', 'U', '<nop>', { desc = 'Disabled to prevent accidental uppercase, use gU instead' })
+
+vim.keymap.set('n', '<Esc>', function()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+  vim.cmd.nohlsearch()
+end, { desc = 'Clear multicursors and search highlight' })

@@ -14,7 +14,7 @@ conform.setup {
     sh = { 'shfmt', 'trim_whitespace' },
     yaml = { 'prettierd' },
     zsh = { 'shfmt', 'trim_whitespace' },
-    ['_'] = { 'trim_whitespace' },
+    ['_'] = { 'trim_whitespace', lsp_format = 'first' },
   },
   formatters = {
     stylua = {

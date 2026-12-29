@@ -3,4 +3,5 @@ require('mini.bracketed').setup {
   file = { suffix = '', options = {} },
   undo = { suffix = '', options = {} },
   treesitter = { suffix = '', options = {} },
+  multicursor = { suffix = '', options = {} },
 }
