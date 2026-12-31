@@ -261,11 +261,11 @@
         "sops-nix": "sops-nix"
       },
       "locked": {
-        "lastModified": 1798648375,
-        "narHash": "sha256-Uc98B0xj7ptyq3RwwW9Mxe4AuU+AasMMGFt/MzRxnok=",
+        "lastModified": 1798719111,
+        "narHash": "sha256-zrKGMGVYNx3fz64XqVaE6SamvQhDSBEULJeMuPP46/4=",
         "ref": "refs/heads/main",
-        "rev": "ba24d6ca75ea96623116493de52712c6096c64f1",
-        "revCount": 503,
+        "rev": "6bc0a0fa3390b8bf2411d2ca254332b19067c3bb",
+        "revCount": 505,
         "type": "git",
         "url": "ssh://git@code.routing.rocks/daniel/nixfiles.private"
       },
