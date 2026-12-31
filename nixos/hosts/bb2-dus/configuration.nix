@@ -10,7 +10,6 @@ in
     ../../configuration.nix
     ../../zfs
     ../../profiles/server
-    ../../profiles/container
     ../../profiles/routing
     ../../profiles/webserver
   ];
@@ -23,8 +22,6 @@ in
     hostName = "bb2";
     domain = "dus.routing.rocks";
   };
-
-  my.services.ripe-atlas.enable = true;
 
   my.services.crowdsec.metricsListenAddr = "[${loopback.address}]";
 }
