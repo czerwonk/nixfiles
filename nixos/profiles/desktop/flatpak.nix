@@ -14,6 +14,7 @@
     "com.discordapp.Discord"
     "com.mattermost.Desktop"
     "com.xnview.XnViewMP"
+    "im.fluffychat.Fluffychat"
   ];
 
   services.flatpak.update.onActivation = true;
