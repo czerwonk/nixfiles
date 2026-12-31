@@ -8,7 +8,7 @@ with lib;
 
 let
   cfg = config.my.services.calibre-web;
-  image = "lscr.io/linuxserver/calibre-web:0.6.28@sha256:280408b88e21b7ea835ab8b2840ac042fe82b22dfa06623439dafe1c88ead430";
+  image = "lscr.io/linuxserver/calibre-web:0.6.28@sha256:116efb31d67d1b46481fd3e4365ef7ae65fea8c84bdc155022b49a167cd4a4ad";
   environment = {
     PUID = "1000";
     PGID = "1000";
