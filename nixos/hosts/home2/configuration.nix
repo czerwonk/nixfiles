@@ -7,7 +7,6 @@
     ../../zfs
     ../../profiles/container
     ../../profiles/server
-    ../../profiles/webserver
     ./home-assistant.nix
   ];
 
