@@ -22,6 +22,7 @@ in
     (self: super: {
       ansible-role = inputs.ansible-role.packages.${system}.ansible-role;
       hakanai-cli = inputs.hakanai.packages.${system}.hakanai-cli;
+      negpy = inputs.negpy.packages.${system}.default;
       net-reduce = inputs.net-reduce.packages.${system}.net-reduce;
       load-env-bw = import ../pkgs/load-env-bw { inherit pkgs lib; };
       load-env-age = import ../pkgs/load-env-age { inherit pkgs lib; };

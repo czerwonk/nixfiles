@@ -20,7 +20,9 @@
 
     impermanence.url = "github:nix-community/impermanence?ref=fa627f4c8b8e92f58f58a73d99ee4e1304e64eb2";
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
+    nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.8.0";
+
+    negpy.url = "github:marcinz606/NegPy?ref=0.72.0";
 
     private.url = "git+ssh://git@code.routing.rocks/daniel/nixfiles.private";
 
