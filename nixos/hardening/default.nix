@@ -17,7 +17,7 @@
   users.mutableUsers = false;
 
   nix.settings.allowed-users = [ "@users" ];
-  nix.settings.sandbox = lib.mkDefault true;
+  nix.settings.sandbox = lib.mkDefault config.security.allowUserNamespaces;
 
   security.protectKernelImage = true;
   security.forcePageTableIsolation = true;
