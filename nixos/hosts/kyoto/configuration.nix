@@ -3,8 +3,8 @@
     ./hardware-configuration.nix
     ./llm.nix
     ../../configuration.nix
-    ../../profiles/amd-rocm
     ../../profiles/agentic-coding
+    ../../profiles/amd-rocm
     ../../profiles/container
     ../../profiles/desktop
     ../../profiles/desktop/cosmic.nix

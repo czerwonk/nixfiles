@@ -8,8 +8,8 @@
     ../../profiles/container
     ../../profiles/desktop
     ../../profiles/desktop/cosmic.nix
-    ../../profiles/virtualisation
     ../../profiles/pentest
+    ../../profiles/virtualisation
     ../../zfs/desktop.nix
   ];
 
