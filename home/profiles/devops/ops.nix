@@ -18,6 +18,7 @@
       mysql-shell
       net-reduce
       opentofu
+      semgrep
       sops
       syft
       termshark
