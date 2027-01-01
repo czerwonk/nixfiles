@@ -14,6 +14,7 @@
       google-cloud-sdk
       grype
       hyperfine
+      kubescape
       mysql-shell
       net-reduce
       opentofu
