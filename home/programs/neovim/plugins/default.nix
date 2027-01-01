@@ -31,9 +31,6 @@
         config = builtins.readFile ./lua/vim-tmux-navigator.lua;
       }
       {
-        plugin = SchemaStore-nvim;
-      }
-      {
         plugin = render-markdown-nvim;
         type = "lua";
         config = builtins.readFile ./lua/render-markdown.lua;

@@ -8,8 +8,6 @@ wk.setup {
     { "<leader>f", group = "Find" },
     { "<leader>g", group = "Git" },
     { "<leader>m", group = "Marks" },
-    { "<leader>q", group = "Quickfix" },
     { "<leader>r", group = "Refactoring" },
-    { "<leader>x", group = "Diagnostics" },
   }
 }

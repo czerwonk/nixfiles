@@ -46,11 +46,6 @@
         config = builtins.readFile ./lua/treesitter.lua;
       }
       {
-        plugin = nvim-ts-autotag;
-        type = "lua";
-        config = "require('nvim-ts-autotag').setup()";
-      }
-      {
         plugin = rainbow-delimiters-nvim;
       }
     ];

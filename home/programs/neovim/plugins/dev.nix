@@ -28,6 +28,9 @@ with lib;
           type = "lua";
           config = builtins.readFile ./lua/conform.lua;
         }
+        {
+          plugin = SchemaStore-nvim;
+        }
       ];
       extraPackages = with pkgs; [
         bash-language-server
