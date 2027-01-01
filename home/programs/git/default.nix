@@ -65,7 +65,8 @@
       difftool = {
         prompt = false;
         nvimdiff = {
-          cmd = "nvim -d -R $LOCAL $REMOTE";
+          # nvim.difftool adds a file list for directory diffs (git difftool -d)
+          cmd = "nvim -c 'packadd nvim.difftool' -d \"$LOCAL\" \"$REMOTE\"";
         };
       };
 
@@ -78,6 +79,7 @@
         prompt = false;
         keepBackup = false;
         keepTemporaries = false;
+        hideResolved = true;
         nvimdiff = {
           trustExitCode = false;
         };

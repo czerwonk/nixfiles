@@ -4,7 +4,7 @@ local wk = require('which-key')
 wk.setup {
   preset = "modern",
   spec = {
-    { "<leader>c", group = "Diff" },
+    { "<leader>c", group = "Conflict" },
     { "<leader>f", group = "Find" },
     { "<leader>g", group = "Git" },
     { "<leader>m", group = "Marks" },
