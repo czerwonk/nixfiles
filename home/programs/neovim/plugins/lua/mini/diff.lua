@@ -1,16 +1,21 @@
-require('mini.diff').setup {
+local mini_diff = require('mini.diff')
+mini_diff.setup {
   view = {
     style = 'sign',
     signs = { add = '▎', change = '▎', delete = '' },
   },
 }
 
-vim.keymap.set('n', '<leader>go', function() MiniDiff.toggle_overlay() end, { desc = 'Toggle diff overlay' })
+vim.keymap.set('n', '<leader>go', function() mini_diff.toggle_overlay() end, { desc = 'Toggle diff overlay' })
 
 -- mini.diff compares with the git index, side-by-side diffs need the native jumps
-vim.keymap.set('n', ']h', function()
-  return vim.wo.diff and ']c' or "<Cmd>lua MiniDiff.goto_hunk('next')<CR>"
-end, { expr = true, desc = 'Next hunk' })
-vim.keymap.set('n', '[h', function()
-  return vim.wo.diff and '[c' or "<Cmd>lua MiniDiff.goto_hunk('prev')<CR>"
-end, { expr = true, desc = 'Previous hunk' })
+local function goto_hunk(direction, native_key)
+  if vim.wo.diff then
+    vim.cmd.normal({ vim.v.count1 .. native_key, bang = true })
+  else
+    mini_diff.goto_hunk(direction)
+  end
+end
+
+vim.keymap.set('n', ']h', function() goto_hunk('next', ']c') end, { desc = 'Next hunk' })
+vim.keymap.set('n', '[h', function() goto_hunk('prev', '[c') end, { desc = 'Previous hunk' })
