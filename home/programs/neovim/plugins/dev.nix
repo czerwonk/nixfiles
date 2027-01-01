@@ -40,6 +40,7 @@ with lib;
         marksman
         nil
         nixfmt
+        prettierd
         shfmt
         stylua
         terraform-ls
