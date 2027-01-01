@@ -79,7 +79,6 @@
         keepBackup = false;
         keepTemporaries = false;
         nvimdiff = {
-          cmd = "nvim -d $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
           trustExitCode = false;
         };
       };
