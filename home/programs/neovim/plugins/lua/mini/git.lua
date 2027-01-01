@@ -8,3 +8,4 @@ vim.keymap.set('n', '<leader>gl', '<cmd>Git lg % --no-color<CR>', { desc = 'Log 
 vim.keymap.set('n', '<leader>gL', '<cmd>Git lg --no-color<CR>', { desc = 'Log' })
 vim.keymap.set('n', '<leader>gp', '<cmd>Git push<CR>', { desc = 'Push' })
 vim.keymap.set('n', '<leader>gu', '<cmd>Git pull<CR>', { desc = 'Pull' })
+vim.keymap.set({ 'n', 'x' }, '<leader>gs', function() MiniGit.show_at_cursor() end, { desc = 'Show details at cursor' })
