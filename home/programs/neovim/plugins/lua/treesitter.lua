@@ -1,3 +1,5 @@
+vim.filetype.add { extension = { j2 = 'jinja' } }
+
 vim.api.nvim_create_autocmd('FileType', {
   pattern = '*',
   callback = function(ev)

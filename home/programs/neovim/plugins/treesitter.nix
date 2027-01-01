@@ -12,13 +12,19 @@
               c
               c_sharp
               css
+              diff
               dockerfile
+              git_rebase
+              gitcommit
               go
               gomod
               hcl
               html
               http
+              ini
               java
+              jinja
+              jinja_inline
               json
               jsonnet
               latex
@@ -38,6 +44,7 @@
               terraform
               typescript
               toml
+              xml
               yaml
             ]
           )
