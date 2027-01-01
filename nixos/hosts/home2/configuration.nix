@@ -3,10 +3,11 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../configuration.nix
     ../../zfs
+    ../../configuration.nix
     ../../profiles/container
     ../../profiles/server
+    ../../profiles/webserver
     ./home-assistant.nix
   ];
 
